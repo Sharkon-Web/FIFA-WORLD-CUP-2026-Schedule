@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>FIFA World Cup 2026™ — Match Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0c; --black2:#101015; --ink:#16161d;
+  --panel:rgba(255,255,255,.05); --panel2:rgba(255,255,255,.08);
+  --stroke:rgba(255,255,255,.12); --stroke2:rgba(212,175,55,.3);
+  --txt:#f6f4ee; --mut:#a7a59c; --mut2:#74726b;
+  --gold:#e7c14c; --gold2:#caa537; --goldlite:#f6e3a0;
+  --can:#e23535; --mex:#16a34a; --usa:#2f6df6;
+  --goldgrad:linear-gradient(135deg,#f6e3a0,#e7c14c 45%,#b8902c);
+  --r:18px; --maxw:1200px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--black);color:var(--txt);
+  overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-3;
+  background:
+   radial-gradient(900px 520px at 10% -6%,rgba(47,109,246,.12),transparent 60%),
+   radial-gradient(820px 520px at 92% 0%,rgba(226,53,53,.10),transparent 60%),
+   radial-gradient(900px 560px at 50% 110%,rgba(22,163,74,.10),transparent 62%),
+   linear-gradient(180deg,#0a0a0c,#0c0c12 45%,#08080a)}
+/* stadium pitch stripes + crowd light wash */
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:58px 58px;mask:radial-gradient(1200px 760px at 50% 0%,#000,transparent 82%)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#1a1400}
+
+/* floating ambient trophy + confetti dots */
+.atmo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);
+  opacity:.0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(20px);opacity:0}
+  10%{opacity:.5}90%{opacity:.4}100%{transform:translateY(-120vh);opacity:0}}
+.ghost-trophy{position:fixed;right:-90px;top:30%;z-index:-1;width:380px;opacity:.05;
+  filter:blur(1px);transform:rotate(8deg);pointer-events:none}
+
+/* ===== TROPHY (CSS/SVG drawn) ===== */
+.trophy svg{display:block}
+.crest{display:inline-grid;place-items:center;position:relative}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;z-index:200;background:var(--black);display:grid;
+  place-items:center;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+.loadwrap{text-align:center}
+.loadtrophy{width:90px;margin:0 auto 22px;animation:floaty 2.4s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+.loadmark{font-family:'Anton';font-size:62px;line-height:.8;letter-spacing:.02em;
+  background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.loadsub{font-family:'Space Mono';font-size:11px;letter-spacing:.42em;color:var(--mut);
+  text-transform:uppercase;margin-top:10px}
+.loadbar{width:180px;height:3px;background:rgba(255,255,255,.1);border-radius:3px;
+  margin:22px auto 0;overflow:hidden}
+.loadbar i{display:block;height:100%;width:40%;background:var(--goldgrad);
+  border-radius:3px;animation:load 1.3s ease-in-out infinite}
+@keyframes load{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:80;backdrop-filter:blur(18px);
+  background:rgba(10,10,12,.74);border-bottom:1px solid var(--stroke);transition:.3s}
+nav.shrink{background:rgba(8,8,10,.94);border-bottom-color:var(--stroke2)}
+.navin{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;
+  justify-content:space-between;padding:11px 20px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo26{width:42px;height:42px;flex:none}
+.brand .bt{font-family:'Anton';font-size:18px;letter-spacing:.05em;line-height:.95}
+.brand .bt b{display:block;font-weight:400}
+.brand .bt span{font-family:'Space Mono';font-size:9.5px;letter-spacing:.22em;
+  color:var(--gold);display:block;margin-top:2px}
+.navlinks{display:flex;gap:3px;align-items:center}
+.navlinks a{font-size:13.5px;font-weight:600;color:var(--mut);padding:9px 13px;
+  border-radius:10px;transition:.18s;position:relative}
+.navlinks a:hover{color:var(--txt);background:var(--panel)}
+.navlinks a.active{color:var(--gold)}
+.navlinks a.active::after{content:"";position:absolute;left:13px;right:13px;bottom:3px;
+  height:2px;background:var(--goldgrad);border-radius:2px}
+.burger{display:none;background:var(--panel);border:1px solid var(--stroke);
+  color:var(--txt);width:42px;height:42px;border-radius:11px;font-size:19px;cursor:pointer}
+@media(max-width:940px){
+  .navlinks{position:fixed;inset:60px 0 auto 0;flex-direction:column;gap:2px;
+   background:rgba(9,9,12,.99);backdrop-filter:blur(20px);padding:14px 18px 22px;
+   border-bottom:1px solid var(--stroke2);transform:translateY(-135%);
+   transition:.32s cubic-bezier(.2,.9,.3,1);max-height:82vh;overflow:auto}
+  .navlinks.open{transform:translateY(0)}
+  .navlinks a{padding:13px;font-size:15px;border-radius:12px}
+  .navlinks a.active::after{display:none}
+  .navlinks a.active{background:var(--panel2)}
+  .burger{display:block}
+}
+
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;padding:46px 0 54px}
+/* crowd-light beams */
+.beam{position:absolute;top:-26%;width:3px;height:150%;opacity:.16;filter:blur(2px);
+  animation:sweep 8s ease-in-out infinite}
+.beam.b1{left:14%;background:linear-gradient(var(--usa),transparent)}
+.beam.b2{left:38%;background:linear-gradient(var(--gold),transparent);animation-delay:2s}
+.beam.b3{left:64%;background:linear-gradient(var(--can),transparent);animation-delay:4s}
+.beam.b4{left:84%;background:linear-gradient(var(--mex),transparent);animation-delay:6s}
+@keyframes sweep{0%,100%{transform:translateX(-26px) rotate(7deg);opacity:.06}
+  50%{transform:translateX(26px) rotate(7deg);opacity:.2}}
+.herogrid{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;
+  gap:30px;align-items:center}
+@media(max-width:860px){.herogrid{grid-template-columns:1fr;gap:10px}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'Space Mono';
+  font-size:11px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;
+  border:1px solid var(--stroke2);padding:7px 14px;border-radius:999px;
+  background:rgba(231,193,76,.06);margin-bottom:20px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 12px var(--gold);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.htitle{font-family:'Anton';font-weight:400;line-height:.86;letter-spacing:.01em;
+  font-size:clamp(50px,11vw,128px);text-transform:uppercase}
+.htitle .l1{display:block;color:var(--txt)}
+.htitle .l2{display:block;background:var(--goldgrad);-webkit-background-clip:text;
+  background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(231,193,76,.35))}
+.hsub{margin-top:18px;font-size:clamp(15px,2.2vw,18px);color:var(--mut);max-width:520px}
+.hosts{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.host{display:flex;align-items:center;gap:9px;background:var(--panel);
+  border:1px solid var(--stroke);padding:9px 14px;border-radius:12px;font-weight:700;font-size:13.5px}
+.host .fl{font-size:20px}
+.host.can{border-color:rgba(226,53,53,.35)}
+.host.mex{border-color:rgba(22,163,74,.35)}
+.host.usa{border-color:rgba(47,109,246,.35)}
+.hbtns{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:14px;
+  padding:14px 22px;border-radius:13px;cursor:pointer;border:1px solid transparent;transition:.2s}
+.btn.primary{background:var(--goldgrad);color:#1a1400;box-shadow:0 10px 30px rgba(231,193,76,.3)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(231,193,76,.42)}
+.btn.ghost{background:var(--panel);border-color:var(--stroke);color:var(--txt)}
+.btn.ghost:hover{background:var(--panel2);transform:translateY(-2px);border-color:var(--stroke2)}
+/* hero trophy showcase */
+.herotrophy{position:relative;display:grid;place-items:center;min-height:320px}
+.herotrophy .glow{position:absolute;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(231,193,76,.3),transparent 65%);filter:blur(18px);
+  animation:pulseGlow 4s ease-in-out infinite}
+@keyframes pulseGlow{50%{transform:scale(1.12);opacity:.7}}
+.herotrophy .tbig{position:relative;z-index:2;width:200px;animation:floaty 4s ease-in-out infinite}
+.herotrophy .ring{position:absolute;width:260px;height:260px;border:1px dashed var(--stroke2);
+  border-radius:50%;animation:spin 30s linear infinite}
+.herotrophy .ring.r2{width:320px;height:320px;animation-duration:46s;animation-direction:reverse;
+  border-color:rgba(255,255,255,.08)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* countdown */
+.count{margin-top:34px;display:flex;gap:9px;flex-wrap:wrap}
+.cd-label{font-family:'Space Mono';font-size:10.5px;letter-spacing:.2em;color:var(--mut2);
+  text-transform:uppercase;width:100%;margin-bottom:3px;display:flex;align-items:center;gap:8px}
+.cd-label::before{content:"🏆"}
+.cd{flex:1;min-width:70px;background:var(--panel);border:1px solid var(--stroke);
+  border-radius:14px;padding:15px 8px;text-align:center;position:relative;overflow:hidden}
+.cd::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--goldgrad)}
+.cd b{font-family:'Anton';font-size:clamp(26px,5.4vw,38px);display:block;line-height:1;
+  font-variant-numeric:tabular-nums;color:var(--goldlite)}
+.cd small{font-family:'Space Mono';font-size:9.5px;letter-spacing:.18em;color:var(--mut);
+  text-transform:uppercase}
+.live-note{margin-top:16px;font-size:13px;color:var(--gold);font-weight:700;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.live-note .pip{width:8px;height:8px;border-radius:50%;background:var(--can);
+  box-shadow:0 0 10px var(--can);animation:pulse 1.4s infinite}
+
+/* ===== OVERVIEW STRIP ===== */
+.overview{position:relative;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);
+  background:linear-gradient(180deg,rgba(231,193,76,.05),transparent)}
+.ovin{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--stroke)}
+@media(max-width:720px){.ovin{grid-template-columns:repeat(2,1fr)}}
+.ovcell{background:var(--black);padding:26px 18px;text-align:center;position:relative}
+.ovcell b{font-family:'Anton';font-size:clamp(30px,5vw,46px);background:var(--goldgrad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;display:block;line-height:1}
+.ovcell small{font-family:'Space Mono';font-size:10.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--mut);margin-top:7px;display:block}
+
+/* ===== SECTION ===== */
+.section{padding:62px 0;scroll-margin-top:72px;position:relative}
+.shead{margin-bottom:28px}
+.kicker{font-family:'Space Mono';font-size:11px;letter-spacing:.24em;color:var(--gold);
+  text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
+.stitle{font-family:'Anton';font-weight:400;font-size:clamp(32px,6vw,54px);
+  text-transform:uppercase;line-height:1;margin-top:11px;letter-spacing:.01em}
+.sdesc{color:var(--mut);margin-top:11px;max-width:600px;font-size:15px}
+
+/* ===== CONTROLS ===== */
+.controls{position:sticky;top:60px;z-index:50;background:rgba(10,10,13,.9);
+  backdrop-filter:blur(16px);border:1px solid var(--stroke);border-radius:16px;
+  padding:13px;margin-bottom:22px;display:flex;flex-direction:column;gap:11px}
+.searchbox{display:flex;align-items:center;gap:11px;background:var(--ink);
+  border:1px solid var(--stroke);border-radius:12px;padding:0 14px}
+.searchbox:focus-within{border-color:var(--stroke2)}
+.searchbox svg{flex:none;opacity:.55}
+.searchbox input{flex:1;background:none;border:none;outline:none;color:var(--txt);
+  font-family:'Archivo';font-size:15px;padding:13px 0}
+.searchbox input::placeholder{color:var(--mut2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters select{background:var(--ink);border:1px solid var(--stroke);color:var(--txt);
+  font-family:'Archivo';font-size:13px;font-weight:600;padding:10px 12px;border-radius:10px;
+  cursor:pointer;outline:none}
+.filters select:focus{border-color:var(--gold)}
+.chip-clear{margin-left:auto;background:var(--panel);border:1px solid var(--stroke);
+  color:var(--mut);font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer}
+.chip-clear:hover{color:var(--gold);border-color:var(--stroke2)}
+.rescount{font-family:'Space Mono';font-size:11.5px;color:var(--mut2);letter-spacing:.06em}
+
+/* ===== MATCH CARDS ===== */
+.daygroup{margin-bottom:28px}
+.dayhead{display:flex;align-items:center;gap:13px;margin:6px 0 15px;padding-top:5px}
+.dayhead .dn{font-family:'Anton';font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+.dayhead .dd{font-family:'Space Mono';font-size:11.5px;color:var(--mut2);letter-spacing:.08em}
+.dayhead .line{flex:1;height:1px;background:var(--stroke)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(312px,1fr));gap:13px}
+.mcard{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--r);
+  padding:15px 16px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.mcard::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--goldgrad);opacity:0;transition:.2s}
+.mcard:hover{transform:translateY(-3px);border-color:var(--stroke2);
+  background:var(--panel2);box-shadow:0 14px 38px rgba(0,0,0,.45)}
+.mcard:hover::after{opacity:1}
+.mcard:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.mc-no{font-family:'Space Mono';font-size:10.5px;color:var(--mut2);letter-spacing:.1em}
+.mc-no b{color:var(--gold)}
+.mc-tag{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  padding:5px 9px;border-radius:7px;border:1px solid var(--stroke)}
+.tag-grp{background:rgba(231,193,76,.1);color:var(--gold);border-color:var(--stroke2)}
+.tag-ko{background:rgba(47,109,246,.12);color:#8fb4ff;border-color:rgba(47,109,246,.3)}
+.mc-teams{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+.mc-side{flex:1;display:flex;align-items:center;gap:9px;min-width:0}
+.mc-side.away{flex-direction:row-reverse;text-align:right}
+.mc-fl{font-size:28px;line-height:1;flex:none}
+.mc-nm{font-weight:800;font-size:14.5px;line-height:1.12;min-width:0;
+  overflow:hidden;text-overflow:ellipsis}
+.mc-vs{font-family:'Space Mono';font-size:11px;color:var(--mut2);flex:none}
+.mc-score{font-family:'Anton';font-size:17px;color:var(--gold);flex:none}
+.mc-meta{display:flex;flex-wrap:wrap;gap:5px 13px;padding-top:12px;
+  border-top:1px solid var(--stroke);font-size:12px;color:var(--mut)}
+.mc-meta span{display:flex;align-items:center;gap:5px}
+.mc-meta .ic{opacity:.5}
+.mc-fin{position:absolute;top:0;right:0;background:var(--goldgrad);color:#1a1400;
+  font-family:'Space Mono';font-size:9px;font-weight:700;letter-spacing:.08em;
+  padding:3px 9px;border-bottom-left-radius:9px}
+.empty{text-align:center;padding:56px 20px;color:var(--mut2)}
+.empty b{display:block;font-family:'Anton';font-size:24px;color:var(--mut);margin-bottom:8px}
+
+/* ===== NATIONS ===== */
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:13px}
+.ncard{position:relative;border-radius:var(--r);overflow:hidden;cursor:pointer;
+  border:1px solid var(--stroke);transition:.2s;background:var(--panel)}
+.ncard:hover{transform:translateY(-4px);border-color:var(--stroke2);
+  box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.nban{height:92px;position:relative;display:grid;place-items:center;overflow:hidden}
+.nban::before{content:"";position:absolute;inset:0;opacity:.9}
+.nban::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 12px,transparent 12px 24px)}
+.nban .nfl{position:relative;z-index:2;font-size:52px;line-height:1;
+  filter:drop-shadow(0 5px 12px rgba(0,0,0,.5))}
+.nban .ngrp{position:absolute;top:9px;left:10px;z-index:3;font-family:'Space Mono';
+  font-size:10px;font-weight:700;letter-spacing:.06em;background:rgba(0,0,0,.45);
+  color:#fff;padding:4px 9px;border-radius:7px;border:1px solid rgba(255,255,255,.25)}
+.nbody{padding:11px 13px 14px}
+.nbody .nnm{font-family:'Anton';font-size:16px;letter-spacing:.02em;line-height:1;text-transform:uppercase}
+.nbody .nrk{font-family:'Space Mono';font-size:10px;color:var(--mut);margin-top:5px}
+
+/* ===== TEAMS (detailed) ===== */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:13px}
+.tcard{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--r);
+  overflow:hidden;cursor:pointer;transition:.2s}
+.tcard:hover{transform:translateY(-3px);border-color:var(--stroke2);box-shadow:0 14px 38px rgba(0,0,0,.45)}
+.tband{padding:18px;position:relative;overflow:hidden}
+.tband::before{content:"";position:absolute;inset:0;opacity:.9}
+.tband::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px)}
+.tband>*{position:relative;z-index:2}
+.tband .grp{position:absolute;top:12px;right:13px;z-index:3;font-family:'Space Mono';
+  font-size:10.5px;font-weight:700;letter-spacing:.08em;background:rgba(0,0,0,.4);
+  padding:5px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.22)}
+.tband .tfl{font-size:42px;line-height:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+.tband .tnm{font-family:'Anton';font-size:22px;text-transform:uppercase;margin-top:9px;
+  letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.tband .trk{font-family:'Space Mono';font-size:10.5px;color:rgba(255,255,255,.85);margin-top:3px}
+.tinfo{padding:14px 17px}
+.tinfo .row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;
+  border-top:1px solid var(--stroke)}
+.tinfo .row:first-child{border-top:none}
+.tinfo .row .lab{color:var(--mut2);font-family:'Space Mono';font-size:10px;
+  letter-spacing:.08em;text-transform:uppercase}
+.tinfo .row .val{font-weight:700;text-align:right}
+
+/* ===== STADIUMS ===== */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:15px}
+.scard{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--r);
+  overflow:hidden;transition:.2s}
+.scard:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(0,0,0,.45);border-color:var(--stroke2)}
+.spho{height:140px;position:relative;display:grid;place-items:end start;overflow:hidden}
+/* drawn stadium: bowl + pitch + lights */
+.spho .pitch{position:absolute;inset:auto 0 0 0;height:62%;
+  background:repeating-linear-gradient(90deg,#1f7a3a 0 22px,#236f37 22px 44px)}
+.spho .bowl{position:absolute;inset:0;opacity:.92}
+.spho .lights{position:absolute;top:10px;left:0;right:0;display:flex;
+  justify-content:space-around;padding:0 24px}
+.spho .lights i{width:26px;height:6px;border-radius:6px;background:rgba(255,255,255,.6);
+  box-shadow:0 0 14px rgba(255,255,255,.7)}
+.spho .cap{position:relative;z-index:3;margin:0 0 11px 13px;font-family:'Space Mono';
+  font-size:11px;font-weight:700;background:rgba(0,0,0,.5);padding:5px 10px;border-radius:8px;
+  border:1px solid rgba(255,255,255,.2)}
+.sbody{padding:14px 16px}
+.sbody .nm{font-family:'Anton';font-size:18px;letter-spacing:.02em}
+.sbody .loc{font-size:12.5px;color:var(--mut);margin-top:4px;display:flex;align-items:center;gap:6px}
+.sbody .stats{display:flex;gap:8px;margin-top:12px}
+.sbody .stat{flex:1;background:var(--ink);border:1px solid var(--stroke);border-radius:10px;
+  padding:9px;text-align:center}
+.sbody .stat b{font-family:'Anton';font-size:17px;display:block;color:var(--gold)}
+.sbody .stat small{font-family:'Space Mono';font-size:9px;letter-spacing:.08em;
+  color:var(--mut2);text-transform:uppercase}
+
+/* ===== BRACKET ===== */
+.bracket{overflow-x:auto;padding-bottom:14px;-webkit-overflow-scrolling:touch}
+.bcols{display:flex;gap:18px;min-width:max-content;padding:6px}
+.bcol{display:flex;flex-direction:column;justify-content:space-around;gap:11px;min-width:180px}
+.bcol-h{font-family:'Space Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);text-align:center;padding:9px;background:var(--panel);
+  border:1px solid var(--stroke2);border-radius:10px;margin-bottom:4px}
+.bcol.final .bcol-h{color:#1a1400;background:var(--goldgrad);border-color:transparent}
+.bmatch{background:var(--panel);border:1px solid var(--stroke);border-radius:12px;
+  padding:10px 12px;font-size:12.5px;transition:.2s;cursor:pointer}
+.bmatch:hover{border-color:var(--stroke2);background:var(--panel2)}
+.bmatch .bno{font-family:'Space Mono';font-size:9px;color:var(--gold);letter-spacing:.08em;margin-bottom:6px}
+.bmatch .bt{display:flex;justify-content:space-between;padding:3px 0;color:var(--mut);gap:8px}
+.bmatch .bt .bteam{display:flex;align-items:center;gap:6px;min-width:0}
+.bmatch .bt .bteam .f{font-size:14px}
+.bmatch .bt span:last-child{font-family:'Space Mono';font-size:10px;color:var(--mut2);flex:none}
+.bmatch.fin{background:linear-gradient(135deg,rgba(231,193,76,.16),rgba(184,144,44,.08));
+  border-color:var(--stroke2)}
+.bmatch.fin .bt{color:var(--txt);font-weight:700}
+.trophy-final{text-align:center;margin-top:12px}
+.trophy-final svg{width:54px;display:inline-block;animation:floaty 3.4s ease-in-out infinite}
+
+/* ===== MODAL ===== */
+.modal{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.modal-bg{position:absolute;inset:0;background:rgba(3,3,5,.82);backdrop-filter:blur(7px);animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.modal-card{position:relative;width:100%;max-width:570px;max-height:92vh;overflow:auto;
+  background:linear-gradient(180deg,#16131c,#0a0a0d);border:1px solid var(--stroke2);
+  border-radius:24px 24px 0 0;animation:slideup .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes slideup{from{transform:translateY(40px);opacity:0}}
+@media(min-width:600px){.modal{align-items:center}
+  .modal-card{border-radius:24px;animation:pop .3s cubic-bezier(.2,.9,.3,1)}}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.m-hero{position:relative;padding:24px;overflow:hidden}
+.m-hero::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 16px,transparent 16px 32px)}
+.m-hero .mh-lights{position:absolute;top:8px;left:0;right:0;display:flex;
+  justify-content:space-around;padding:0 30px;z-index:1;opacity:.8}
+.m-hero .mh-lights i{width:24px;height:5px;border-radius:5px;background:rgba(255,255,255,.5);
+  box-shadow:0 0 12px rgba(255,255,255,.6)}
+.m-close{position:absolute;top:15px;right:15px;z-index:5;width:38px;height:38px;
+  border-radius:11px;background:rgba(0,0,0,.4);border:1px solid var(--stroke);
+  color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.m-pill{position:relative;z-index:3;display:inline-flex;gap:8px;align-items:center;
+  font-family:'Space Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.2);margin-bottom:16px}
+.m-pill b{color:var(--goldlite)}
+.m-match{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.m-tm{flex:1;text-align:center}
+.m-tm .fl{font-size:52px;line-height:1;display:block;margin-bottom:8px;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.m-tm .nm{font-family:'Anton';font-size:18px;text-transform:uppercase;line-height:1;letter-spacing:.02em}
+.m-tm .rk{font-family:'Space Mono';font-size:10px;color:rgba(255,255,255,.75);margin-top:5px}
+.m-mid{flex:none;text-align:center}
+.m-mid .vs{font-family:'Anton';font-size:22px;color:var(--goldlite)}
+.m-mid .sc{font-family:'Anton';font-size:30px;color:var(--goldlite)}
+.m-mid .tm{font-family:'Space Mono';font-size:11px;color:#fff;margin-top:4px}
+.m-body{padding:22px 24px 30px}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.m-cell{background:var(--panel);border:1px solid var(--stroke);border-radius:13px;padding:12px 13px}
+.m-cell.full{grid-column:1/-1}
+.m-cell .k{font-family:'Space Mono';font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mut2);margin-bottom:5px}
+.m-cell .v{font-weight:700;font-size:15px}
+.m-cell .v small{color:var(--mut);font-weight:500;font-size:13px}
+.m-sec{margin-top:4px}
+.m-sec h4{font-family:'Space Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.m-sec h4::before{content:"";width:20px;height:1px;background:var(--gold)}
+.prof{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prof .p{background:var(--panel);border:1px solid var(--stroke);border-radius:13px;padding:13px}
+.prof .p .ph{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.prof .p .ph .fl{font-size:26px}
+.prof .p .ph .nm{font-weight:800;font-size:14px;line-height:1.1}
+.prof .p .row{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;
+  border-top:1px dashed var(--stroke)}
+.prof .p .row:first-of-type{border-top:none}
+.prof .p .row .lab{color:var(--mut2)}
+.prof .p .row .val{font-weight:700;text-align:right}
+.note{background:rgba(231,193,76,.07);border:1px solid var(--stroke2);
+  border-radius:13px;padding:13px;font-size:13px;color:var(--goldlite);margin-top:13px;line-height:1.6}
+.note b{color:var(--gold)}
+
+/* ===== TOP BTN ===== */
+.totop{position:fixed;bottom:22px;right:22px;z-index:70;width:50px;height:50px;
+  border-radius:14px;background:var(--goldgrad);color:#1a1400;border:none;font-size:22px;
+  cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(20px);
+  transition:.3s;box-shadow:0 10px 28px rgba(231,193,76,.35);pointer-events:none}
+.totop.show{opacity:1;transform:translateY(0);pointer-events:auto}
+
+/* ===== FOOTER ===== */
+footer{border-top:1px solid var(--stroke2);padding:38px 0 60px;margin-top:36px;text-align:center;
+  background:linear-gradient(180deg,transparent,rgba(231,193,76,.04))}
+footer .ftrophy{width:46px;margin:0 auto 14px;opacity:.9}
+footer .fbrand{font-family:'Anton';font-size:24px;letter-spacing:.04em}
+footer .fbrand span{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer p{color:var(--mut2);font-size:12.5px;max-width:520px;margin:10px auto 0;line-height:1.7}
+footer .disc{font-family:'Space Mono';font-size:10px;letter-spacing:.04em;margin-top:14px;color:#56554f}
+
+@media(max-width:560px){
+  .m-grid{grid-template-columns:1fr}.prof{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loadwrap">
+    <div class="loadtrophy"><svg viewBox="0 0 160 260" xmlns="http://www.w3.org/2000/svg" width="100%">
+<defs>
+<linearGradient id="tg-body" x1="0.15" y1="0" x2="0.85" y2="1">
+<stop offset="0" stop-color="#fff6d8"/><stop offset="0.18" stop-color="#f3d878"/>
+<stop offset="0.42" stop-color="#d8ad3e"/><stop offset="0.62" stop-color="#a87c1f"/>
+<stop offset="0.8" stop-color="#caa23e"/><stop offset="1" stop-color="#7c5712"/>
+</linearGradient>
+<linearGradient id="tg-bodyR" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#fffbe9" stop-opacity="0.9"/>
+<stop offset="0.25" stop-color="#f0d273" stop-opacity="0"/>
+<stop offset="0.75" stop-color="#7c5712" stop-opacity="0"/>
+<stop offset="1" stop-color="#5e3f0c" stop-opacity="0.55"/>
+</linearGradient>
+<linearGradient id="tg-stem" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8a651a"/><stop offset="0.5" stop-color="#f3d878"/>
+<stop offset="1" stop-color="#6e4d12"/>
+</linearGradient>
+<linearGradient id="tg-base" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#f3d878"/><stop offset="0.5" stop-color="#c39a2f"/>
+<stop offset="1" stop-color="#6e4d12"/>
+</linearGradient>
+<radialGradient id="tg-glow" cx="0.5" cy="0.42" r="0.5">
+<stop offset="0" stop-color="#fff4cf" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#fff4cf" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="tg-plate" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#d8ad3e"/><stop offset="1" stop-color="#5e3f0c"/>
+</linearGradient>
+</defs>
+
+<!-- ambient glow behind cup -->
+<ellipse cx="80" cy="92" rx="60" ry="78" fill="url(#tg-glow)"/>
+
+<!-- soft cast shadow under base -->
+<ellipse cx="80" cy="246" rx="46" ry="7" fill="#000" opacity="0.35"/>
+
+<!-- BODY: twisting figures supporting the globe (stylised, original) -->
+<path d="M80 20
+  C54 36 41 66 47 104
+  C51 134 64 150 73 172
+  C76 179 78 186 80 196
+  C82 186 84 179 87 172
+  C96 150 109 134 113 104
+  C119 66 106 36 80 20 Z"
+  fill="url(#tg-body)" stroke="#8a651a" stroke-width="1.4"/>
+<!-- right-side shading overlay -->
+<path d="M80 20
+  C54 36 41 66 47 104
+  C51 134 64 150 73 172
+  C76 179 78 186 80 196
+  C82 186 84 179 87 172
+  C96 150 109 134 113 104
+  C119 66 106 36 80 20 Z"
+  fill="url(#tg-bodyR)"/>
+
+<!-- inner contour line of the two figures -->
+<path d="M80 34 C62 46 54 72 59 102 C63 126 71 140 80 158
+         C89 140 97 126 101 102 C106 72 98 46 80 34 Z"
+  fill="none" stroke="#fff6d8" stroke-width="1" opacity="0.4"/>
+<!-- centre split suggesting two cradling figures -->
+<path d="M80 40 C77 70 77 120 80 156" stroke="#7c5712" stroke-width="1.2" opacity="0.5" fill="none"/>
+
+<!-- GLOBE band near top -->
+<ellipse cx="80" cy="70" rx="27" ry="16" fill="none" stroke="#fff6d8" stroke-width="1.6" opacity="0.85"/>
+<ellipse cx="80" cy="70" rx="11" ry="16" fill="none" stroke="#fff6d8" stroke-width="1.2" opacity="0.6"/>
+<line x1="53" y1="70" x2="107" y2="70" stroke="#fff6d8" stroke-width="1.1" opacity="0.55"/>
+
+<!-- specular highlight streak -->
+<path d="M66 40 C58 60 57 92 64 120 C66 128 69 134 72 140"
+  stroke="#fffdf3" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>
+<path d="M93 50 C99 70 99 96 94 118" stroke="#fffdf3" stroke-width="1.6" fill="none" opacity="0.35" stroke-linecap="round"/>
+
+<!-- STEM / collar -->
+<path d="M72 196 C72 200 70 204 70 208 L90 208 C90 204 88 200 88 196 Z" fill="url(#tg-stem)" stroke="#6e4d12" stroke-width="0.8"/>
+<rect x="73" y="208" width="14" height="10" rx="2" fill="url(#tg-stem)" stroke="#6e4d12" stroke-width="0.8"/>
+
+<!-- BASE: two-tier plinth -->
+<path d="M56 218 L104 218 L110 232 L50 232 Z" fill="url(#tg-base)" stroke="#6e4d12" stroke-width="1"/>
+<rect x="46" y="232" width="68" height="11" rx="3" fill="url(#tg-plate)" stroke="#6e4d12" stroke-width="1"/>
+<!-- base highlight -->
+<rect x="49" y="234" width="62" height="2.4" rx="1.2" fill="#fff6d8" opacity="0.45"/>
+</svg></div>
+    <div class="loadmark">26</div>
+    <div class="loadsub">FIFA World Cup · We Are 26</div>
+    <div class="loadbar"><i></i></div>
+  </div>
+</div>
+
+<div class="atmo" id="atmo"></div>
+<div class="ghost-trophy"><svg viewBox="0 0 160 260" xmlns="http://www.w3.org/2000/svg" width="100%">
+<defs>
+<linearGradient id="tg-body" x1="0.15" y1="0" x2="0.85" y2="1">
+<stop offset="0" stop-color="#fff6d8"/><stop offset="0.18" stop-color="#f3d878"/>
+<stop offset="0.42" stop-color="#d8ad3e"/><stop offset="0.62" stop-color="#a87c1f"/>
+<stop offset="0.8" stop-color="#caa23e"/><stop offset="1" stop-color="#7c5712"/>
+</linearGradient>
+<linearGradient id="tg-bodyR" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#fffbe9" stop-opacity="0.9"/>
+<stop offset="0.25" stop-color="#f0d273" stop-opacity="0"/>
+<stop offset="0.75" stop-color="#7c5712" stop-opacity="0"/>
+<stop offset="1" stop-color="#5e3f0c" stop-opacity="0.55"/>
+</linearGradient>
+<linearGradient id="tg-stem" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8a651a"/><stop offset="0.5" stop-color="#f3d878"/>
+<stop offset="1" stop-color="#6e4d12"/>
+</linearGradient>
+<linearGradient id="tg-base" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#f3d878"/><stop offset="0.5" stop-color="#c39a2f"/>
+<stop offset="1" stop-color="#6e4d12"/>
+</linearGradient>
+<radialGradient id="tg-glow" cx="0.5" cy="0.42" r="0.5">
+<stop offset="0" stop-color="#fff4cf" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#fff4cf" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="tg-plate" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#d8ad3e"/><stop offset="1" stop-color="#5e3f0c"/>
+</linearGradient>
+</defs>
+
+<!-- ambient glow behind cup -->
+<ellipse cx="80" cy="92" rx="60" ry="78" fill="url(#tg-glow)"/>
+
+<!-- soft cast shadow under base -->
+<ellipse cx="80" cy="246" rx="46" ry="7" fill="#000" opacity="0.35"/>
+
+<!-- BODY: twisting figures supporting the globe (stylised, original) -->
+<path d="M80 20
+  C54 36 41 66 47 104
+  C51 134 64 150 73 172
+  C76 179 78 186 80 196
+  C82 186 84 179 87 172
+  C96 150 109 134 113 104
+  C119 66 106 36 80 20 Z"
+  fill="url(#tg-body)" stroke="#8a651a" stroke-width="1.4"/>
+<!-- right-side shading overlay -->
+<path d="M80 20
+  C54 36 41 66 47 104
+  C51 134 64 150 73 172
+  C76 179 78 186 80 196
+  C82 186 84 179 87 172
+  C96 150 109 134 113 104
+  C119 66 106 36 80 20 Z"
+  fill="url(#tg-bodyR)"/>
+
+<!-- inner contour line of the two figures -->
+<path d="M80 34 C62 46 54 72 59 102 C63 126 71 140 80 158
+         C89 140 97 126 101 102 C106 72 98 46 80 34 Z"
+  fill="none" stroke="#fff6d8" stroke-width="1" opacity="0.4"/>
+<!-- centre split suggesting two cradling figures -->
+<path d="M80 40 C77 70 77 120 80 156" stroke="#7c5712" stroke-width="1.2" opacity="0.5" fill="none"/>
+
+<!-- GLOBE band near top -->
+<ellipse cx="80" cy="70" rx="27" ry="16" fill="none" stroke="#fff6d8" stroke-width="1.6" opacity="0.85"/>
+<ellipse cx="80" cy="70" rx="11" ry="16" fill="none" stroke="#fff6d8" stroke-width="1.2" opacity="0.6"/>
+<line x1="53" y1="70" x2="107" y2="70" stroke="#fff6d8" stroke-width="1.1" opacity="0.55"/>
+
+<!-- specular highlight streak -->
+<path d="M66 40 C58 60 57 92 64 120 C66 128 69 134 72 140"
+  stroke="#fffdf3" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>
+<path d="M93 50 C99 70 99 96 94 118" stroke="#fffdf3" stroke-width="1.6" fill="none" opacity="0.35" stroke-linecap="round"/>
+
+<!-- STEM / collar -->
+<path d="M72 196 C72 200 70 204 70 208 L90 208 C90 204 88 200 88 196 Z" fill="url(#tg-stem)" stroke="#6e4d12" stroke-width="0.8"/>
+<rect x="73" y="208" width="14" height="10" rx="2" fill="url(#tg-stem)" stroke="#6e4d12" stroke-width="0.8"/>
+
+<!-- BASE: two-tier plinth -->
+<path d="M56 218 L104 218 L110 232 L50 232 Z" fill="url(#tg-base)" stroke="#6e4d12" stroke-width="1"/>
+<rect x="46" y="232" width="68" height="11" rx="3" fill="url(#tg-plate)" stroke="#6e4d12" stroke-width="1"/>
+<!-- base highlight -->
+<rect x="49" y="234" width="62" height="2.4" rx="1.2" fill="#fff6d8" opacity="0.45"/>
+</svg></div>
+
+<nav id="nav">
+  <div class="navin">
+    <a href="#top" class="brand">
+      <span class="logo26"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f6e3a0"/><stop offset="1" stop-color="#caa537"/></linearGradient></defs>
+<rect x="6" y="6" width="88" height="88" rx="20" fill="#101015" stroke="url(#cg)" stroke-width="2"/>
+<!-- stacked 26 made of square + quarter-circle units (nods to official 26 motif) -->
+<text x="50" y="62" font-family="Anton, sans-serif" font-size="42" fill="url(#cg)" text-anchor="middle" letter-spacing="1">26</text>
+<circle cx="50" cy="22" r="3" fill="url(#cg)"/>
+</svg></span>
+      <span class="bt"><b>WORLD CUP</b><span>USA · CAN · MEX</span></span>
+    </a>
+    <div class="navlinks" id="navlinks">
+      <a href="#schedule" class="nl">Schedule</a>
+      <a href="#nations" class="nl">Nations</a>
+      <a href="#teams" class="nl">Teams</a>
+      <a href="#stadiums" class="nl">Stadiums</a>
+      <a href="#bracket" class="nl">Knockout</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <span class="beam b1"></span><span class="beam b2"></span>
+  <span class="beam b3"></span><span class="beam b4"></span>
+  <div class="wrap">
+    <div class="herogrid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>23rd Edition · 48 Nations · 104 Matches</span>
+        <h1 class="htitle"><span class="l1">FIFA World Cup</span><span class="l2">2026</span></h1>
+        <p class="hsub">The first 48-team World Cup, hosted across three nations. Every fixture from the Mexico City opener to the New Jersey final — kick-off times in IST.</p>
+        <div class="hosts">
+          <div class="host usa"><span class="fl">🇺🇸</span>United States</div>
+          <div class="host can"><span class="fl">🇨🇦</span>Canada</div>
+          <div class="host mex"><span class="fl">🇲🇽</span>Mexico</div>
+          <div class="host"><span class="fl">📅</span>Jun 11 — Jul 19, 2026</div>
+        </div>
+        <div class="hbtns">
+          <a href="#schedule" class="btn primary">View Full Schedule →</a>
+          <a href="#bracket" class="btn ghost">🏆 Road to the Final</a>
+        </div>
+        <div class="count" id="count"></div>
+        <div class="live-note" id="livenote" style="display:none"><span class="pip"></span><span id="livetxt"></span></div>
+      </div>
+      <div class="herotrophy">
+        <div class="glow"></div>
+        <div class="ring"></div><div class="ring r2"></div>
+        <div class="tbig"><svg viewBox="0 0 160 260" xmlns="http://www.w3.org/2000/svg" width="100%">
+<defs>
+<linearGradient id="tg-body" x1="0.15" y1="0" x2="0.85" y2="1">
+<stop offset="0" stop-color="#fff6d8"/><stop offset="0.18" stop-color="#f3d878"/>
+<stop offset="0.42" stop-color="#d8ad3e"/><stop offset="0.62" stop-color="#a87c1f"/>
+<stop offset="0.8" stop-color="#caa23e"/><stop offset="1" stop-color="#7c5712"/>
+</linearGradient>
+<linearGradient id="tg-bodyR" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#fffbe9" stop-opacity="0.9"/>
+<stop offset="0.25" stop-color="#f0d273" stop-opacity="0"/>
+<stop offset="0.75" stop-color="#7c5712" stop-opacity="0"/>
+<stop offset="1" stop-color="#5e3f0c" stop-opacity="0.55"/>
+</linearGradient>
+<linearGradient id="tg-stem" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8a651a"/><stop offset="0.5" stop-color="#f3d878"/>
+<stop offset="1" stop-color="#6e4d12"/>
+</linearGradient>
+<linearGradient id="tg-base" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#f3d878"/><stop offset="0.5" stop-color="#c39a2f"/>
+<stop offset="1" stop-color="#6e4d12"/>
+</linearGradient>
+<radialGradient id="tg-glow" cx="0.5" cy="0.42" r="0.5">
+<stop offset="0" stop-color="#fff4cf" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#fff4cf" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="tg-plate" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#d8ad3e"/><stop offset="1" stop-color="#5e3f0c"/>
+</linearGradient>
+</defs>
+
+<!-- ambient glow behind cup -->
+<ellipse cx="80" cy="92" rx="60" ry="78" fill="url(#tg-glow)"/>
+
+<!-- soft cast shadow under base -->
+<ellipse cx="80" cy="246" rx="46" ry="7" fill="#000" opacity="0.35"/>
+
+<!-- BODY: twisting figures supporting the globe (stylised, original) -->
+<path d="M80 20
+  C54 36 41 66 47 104
+  C51 134 64 150 73 172
+  C76 179 78 186 80 196
+  C82 186 84 179 87 172
+  C96 150 109 134 113 104
+  C119 66 106 36 80 20 Z"
+  fill="url(#tg-body)" stroke="#8a651a" stroke-width="1.4"/>
+<!-- right-side shading overlay -->
+<path d="M80 20
+  C54 36 41 66 47 104
+  C51 134 64 150 73 172
+  C76 179 78 186 80 196
+  C82 186 84 179 87 172
+  C96 150 109 134 113 104
+  C119 66 106 36 80 20 Z"
+  fill="url(#tg-bodyR)"/>
+
+<!-- inner contour line of the two figures -->
+<path d="M80 34 C62 46 54 72 59 102 C63 126 71 140 80 158
+         C89 140 97 126 101 102 C106 72 98 46 80 34 Z"
+  fill="none" stroke="#fff6d8" stroke-width="1" opacity="0.4"/>
+<!-- centre split suggesting two cradling figures -->
+<path d="M80 40 C77 70 77 120 80 156" stroke="#7c5712" stroke-width="1.2" opacity="0.5" fill="none"/>
+
+<!-- GLOBE band near top -->
+<ellipse cx="80" cy="70" rx="27" ry="16" fill="none" stroke="#fff6d8" stroke-width="1.6" opacity="0.85"/>
+<ellipse cx="80" cy="70" rx="11" ry="16" fill="none" stroke="#fff6d8" stroke-width="1.2" opacity="0.6"/>
+<line x1="53" y1="70" x2="107" y2="70" stroke="#fff6d8" stroke-width="1.1" opacity="0.55"/>
+
+<!-- specular highlight streak -->
+<path d="M66 40 C58 60 57 92 64 120 C66 128 69 134 72 140"
+  stroke="#fffdf3" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>
+<path d="M93 50 C99 70 99 96 94 118" stroke="#fffdf3" stroke-width="1.6" fill="none" opacity="0.35" stroke-linecap="round"/>
+
+<!-- STEM / collar -->
+<path d="M72 196 C72 200 70 204 70 208 L90 208 C90 204 88 200 88 196 Z" fill="url(#tg-stem)" stroke="#6e4d12" stroke-width="0.8"/>
+<rect x="73" y="208" width="14" height="10" rx="2" fill="url(#tg-stem)" stroke="#6e4d12" stroke-width="0.8"/>
+
+<!-- BASE: two-tier plinth -->
+<path d="M56 218 L104 218 L110 232 L50 232 Z" fill="url(#tg-base)" stroke="#6e4d12" stroke-width="1"/>
+<rect x="46" y="232" width="68" height="11" rx="3" fill="url(#tg-plate)" stroke="#6e4d12" stroke-width="1"/>
+<!-- base highlight -->
+<rect x="49" y="234" width="62" height="2.4" rx="1.2" fill="#fff6d8" opacity="0.45"/>
+</svg></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="overview">
+  <div class="wrap" style="padding:0">
+    <div class="ovin">
+      <div class="ovcell"><b>48</b><small>Nations</small></div>
+      <div class="ovcell"><b>104</b><small>Matches</small></div>
+      <div class="ovcell"><b>16</b><small>Stadiums</small></div>
+      <div class="ovcell"><b>3</b><small>Host Countries</small></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section class="section" id="schedule">
+    <div class="shead">
+      <div class="kicker">Match Centre</div>
+      <h2 class="stitle">Full Schedule</h2>
+      <p class="sdesc">Tap any fixture for the full match dossier — venue, capacity, stage, team profiles, rankings and head-to-head notes. All kick-off times in Indian Standard Time.</p>
+    </div>
+    <div class="controls">
+      <div class="searchbox">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search" type="text" placeholder="Search team or country…" autocomplete="off">
+      </div>
+      <div class="filters">
+        <select id="fStage"></select><select id="fGroup"></select>
+        <select id="fVenue"></select><select id="fDate"></select>
+        <button class="chip-clear" id="clearF">Reset</button>
+      </div>
+      <div class="rescount" id="rescount"></div>
+    </div>
+    <div id="schedlist"></div>
+  </section>
+
+  <section class="section" id="nations">
+    <div class="shead">
+      <div class="kicker">We Are 26</div>
+      <h2 class="stitle">Participating Nations</h2>
+      <p class="sdesc">All 48 qualified teams, each with its flag, group and host-coloured banner. Tap a nation for its full squad leadership and fixtures.</p>
+    </div>
+    <div class="ngrid" id="nationsgrid"></div>
+  </section>
+
+  <section class="section" id="teams">
+    <div class="shead">
+      <div class="kicker">12 Groups · 4 Teams Each</div>
+      <h2 class="stitle">Teams by Group</h2>
+      <p class="sdesc">Filter by group to see coaches, captains and rankings. Tap a card for the team's tournament path.</p>
+    </div>
+    <div class="filters" style="margin-bottom:20px"><select id="tGroup"></select></div>
+    <div class="tgrid" id="teamgrid"></div>
+  </section>
+
+  <section class="section" id="stadiums">
+    <div class="shead">
+      <div class="kicker">16 Venues · 3 Countries</div>
+      <h2 class="stitle">The Stadiums</h2>
+      <p class="sdesc">From the 87,000-seat Estadio Azteca to the New Jersey final venue — every host arena and how many matches it stages.</p>
+    </div>
+    <div class="sgrid" id="stadgrid"></div>
+  </section>
+
+  <section class="section" id="bracket">
+    <div class="shead">
+      <div class="kicker">The Road to New Jersey</div>
+      <h2 class="stitle">Knockout Bracket</h2>
+      <p class="sdesc">A new Round of 32 opens the knockouts for the first time in World Cup history. The final is staged at MetLife Stadium on July 19.</p>
+    </div>
+    <div class="bracket"><div class="bcols" id="bracketcols"></div></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ftrophy"><svg viewBox="0 0 160 260" xmlns="http://www.w3.org/2000/svg" width="100%">
+<defs>
+<linearGradient id="tg-body" x1="0.15" y1="0" x2="0.85" y2="1">
+<stop offset="0" stop-color="#fff6d8"/><stop offset="0.18" stop-color="#f3d878"/>
+<stop offset="0.42" stop-color="#d8ad3e"/><stop offset="0.62" stop-color="#a87c1f"/>
+<stop offset="0.8" stop-color="#caa23e"/><stop offset="1" stop-color="#7c5712"/>
+</linearGradient>
+<linearGradient id="tg-bodyR" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#fffbe9" stop-opacity="0.9"/>
+<stop offset="0.25" stop-color="#f0d273" stop-opacity="0"/>
+<stop offset="0.75" stop-color="#7c5712" stop-opacity="0"/>
+<stop offset="1" stop-color="#5e3f0c" stop-opacity="0.55"/>
+</linearGradient>
+<linearGradient id="tg-stem" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8a651a"/><stop offset="0.5" stop-color="#f3d878"/>
+<stop offset="1" stop-color="#6e4d12"/>
+</linearGradient>
+<linearGradient id="tg-base" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#f3d878"/><stop offset="0.5" stop-color="#c39a2f"/>
+<stop offset="1" stop-color="#6e4d12"/>
+</linearGradient>
+<radialGradient id="tg-glow" cx="0.5" cy="0.42" r="0.5">
+<stop offset="0" stop-color="#fff4cf" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#fff4cf" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="tg-plate" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#d8ad3e"/><stop offset="1" stop-color="#5e3f0c"/>
+</linearGradient>
+</defs>
+
+<!-- ambient glow behind cup -->
+<ellipse cx="80" cy="92" rx="60" ry="78" fill="url(#tg-glow)"/>
+
+<!-- soft cast shadow under base -->
+<ellipse cx="80" cy="246" rx="46" ry="7" fill="#000" opacity="0.35"/>
+
+<!-- BODY: twisting figures supporting the globe (stylised, original) -->
+<path d="M80 20
+  C54 36 41 66 47 104
+  C51 134 64 150 73 172
+  C76 179 78 186 80 196
+  C82 186 84 179 87 172
+  C96 150 109 134 113 104
+  C119 66 106 36 80 20 Z"
+  fill="url(#tg-body)" stroke="#8a651a" stroke-width="1.4"/>
+<!-- right-side shading overlay -->
+<path d="M80 20
+  C54 36 41 66 47 104
+  C51 134 64 150 73 172
+  C76 179 78 186 80 196
+  C82 186 84 179 87 172
+  C96 150 109 134 113 104
+  C119 66 106 36 80 20 Z"
+  fill="url(#tg-bodyR)"/>
+
+<!-- inner contour line of the two figures -->
+<path d="M80 34 C62 46 54 72 59 102 C63 126 71 140 80 158
+         C89 140 97 126 101 102 C106 72 98 46 80 34 Z"
+  fill="none" stroke="#fff6d8" stroke-width="1" opacity="0.4"/>
+<!-- centre split suggesting two cradling figures -->
+<path d="M80 40 C77 70 77 120 80 156" stroke="#7c5712" stroke-width="1.2" opacity="0.5" fill="none"/>
+
+<!-- GLOBE band near top -->
+<ellipse cx="80" cy="70" rx="27" ry="16" fill="none" stroke="#fff6d8" stroke-width="1.6" opacity="0.85"/>
+<ellipse cx="80" cy="70" rx="11" ry="16" fill="none" stroke="#fff6d8" stroke-width="1.2" opacity="0.6"/>
+<line x1="53" y1="70" x2="107" y2="70" stroke="#fff6d8" stroke-width="1.1" opacity="0.55"/>
+
+<!-- specular highlight streak -->
+<path d="M66 40 C58 60 57 92 64 120 C66 128 69 134 72 140"
+  stroke="#fffdf3" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>
+<path d="M93 50 C99 70 99 96 94 118" stroke="#fffdf3" stroke-width="1.6" fill="none" opacity="0.35" stroke-linecap="round"/>
+
+<!-- STEM / collar -->
+<path d="M72 196 C72 200 70 204 70 208 L90 208 C90 204 88 200 88 196 Z" fill="url(#tg-stem)" stroke="#6e4d12" stroke-width="0.8"/>
+<rect x="73" y="208" width="14" height="10" rx="2" fill="url(#tg-stem)" stroke="#6e4d12" stroke-width="0.8"/>
+
+<!-- BASE: two-tier plinth -->
+<path d="M56 218 L104 218 L110 232 L50 232 Z" fill="url(#tg-base)" stroke="#6e4d12" stroke-width="1"/>
+<rect x="46" y="232" width="68" height="11" rx="3" fill="url(#tg-plate)" stroke="#6e4d12" stroke-width="1"/>
+<!-- base highlight -->
+<rect x="49" y="234" width="62" height="2.4" rx="1.2" fill="#fff6d8" opacity="0.45"/>
+</svg></div>
+    <div class="fbrand">WORLD CUP <span>2026</span></div>
+    <p>An unofficial fan-built portal for the FIFA World Cup 2026. All 104 fixtures, 48 teams and 16 stadiums, presented for easy browsing. Kick-off times converted to Indian Standard Time.</p>
+    <p class="disc">Not affiliated with or endorsed by FIFA. Logos, trophy and crest shown are original illustrations, not official marks. Knockout pairings are placeholders until group results are confirmed.</p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+<div class="modal" id="modal">
+  <div class="modal-bg" id="modalbg"></div>
+  <div class="modal-card" id="modalcard"></div>
+</div>
+
+<script>
+const DATA = {"matches":[{"no":1,"stage":"Group Stage","group":"A","home":"Mexico","away":"South Africa","hf":"🇲🇽","af":"🇿🇦","date":"2026-06-11","nicedate":"Jun 11, 2026","day":"Thursday","ist":"12:30 AM","et":"3:00 PM","stadium":"Estadio Azteca","city":"Mexico City","country":"Mexico","capacity":87523,"venue":"Estadio Azteca, Mexico City","result":"Mexico 2-0"},{"no":2,"stage":"Group Stage","group":"A","home":"South Korea","away":"Czechia","hf":"🇰🇷","af":"🇨🇿","date":"2026-06-11","nicedate":"Jun 11, 2026","day":"Thursday","ist":"3:30 AM","et":"6:00 PM","stadium":"Estadio Akron","city":"Guadalajara (Zapopan)","country":"Mexico","capacity":48071,"venue":"Estadio Akron, Zapopan","result":"South Korea 2-1"},{"no":3,"stage":"Group Stage","group":"B","home":"Canada","away":"Bosnia and Herzegovina","hf":"🇨🇦","af":"🇧🇦","date":"2026-06-12","nicedate":"Jun 12, 2026","day":"Friday","ist":"12:30 AM","et":"3:00 PM","stadium":"BMO Field","city":"Toronto","country":"Canada","capacity":45000,"venue":"Toronto Stadium, Toronto","result":"1-1"},{"no":4,"stage":"Group Stage","group":"D","home":"USA","away":"Paraguay","hf":"🇺🇸","af":"🇵🇾","date":"2026-06-12","nicedate":"Jun 12, 2026","day":"Friday","ist":"6:30 AM","et":"9:00 PM","stadium":"SoFi Stadium","city":"Los Angeles (Inglewood)","country":"USA","capacity":70240,"venue":"Los Angeles Stadium, Inglewood","result":"USA 4-1"},{"no":5,"stage":"Group Stage","group":"B","home":"Qatar","away":"Switzerland","hf":"🇶🇦","af":"🇨🇭","date":"2026-06-13","nicedate":"Jun 13, 2026","day":"Saturday","ist":"12:30 AM","et":"3:00 PM","stadium":"Levi's Stadium","city":"San Francisco Bay Area (Santa Clara)","country":"USA","capacity":68500,"venue":"Levi’s Stadium, Santa Clara","result":null},{"no":6,"stage":"Group Stage","group":"C","home":"Brazil","away":"Morocco","hf":"🇧🇷","af":"🇲🇦","date":"2026-06-13","nicedate":"Jun 13, 2026","day":"Saturday","ist":"3:30 AM","et":"6:00 PM","stadium":"MetLife Stadium","city":"New York / New Jersey","country":"USA","capacity":82500,"venue":"MetLife Stadium, East Rutherford","result":null},{"no":7,"stage":"Group Stage","group":"C","home":"Haiti","away":"Scotland","hf":"🇭🇹","af":"🏴󠁧󠁢󠁳󠁣󠁴󠁿","date":"2026-06-13","nicedate":"Jun 13, 2026","day":"Saturday","ist":"6:30 AM","et":"9:00 PM","stadium":"Gillette Stadium","city":"Boston (Foxborough)","country":"USA","capacity":65878,"venue":"Gillette Stadium, Foxborough","result":null},{"no":8,"stage":"Group Stage","group":"D","home":"Australia","away":"Türkiye","hf":"🇦🇺","af":"🇹🇷","date":"2026-06-14","nicedate":"Jun 14, 2026","day":"Sunday","ist":"9:30 AM","et":"12:00 AM","stadium":"BC Place","city":"Vancouver","country":"Canada","capacity":54500,"venue":"BC Place, Vancouver","result":null},{"no":9,"stage":"Group Stage","group":"E","home":"Germany","away":"Curaçao","hf":"🇩🇪","af":"🇨🇼","date":"2026-06-14","nicedate":"Jun 14, 2026","day":"Sunday","ist":"10:30 PM","et":"1:00 PM","stadium":"NRG Stadium","city":"Houston","country":"USA","capacity":72220,"venue":"NRG Stadium, Houston","result":null},{"no":10,"stage":"Group Stage","group":"F","home":"Netherlands","away":"Japan","hf":"🇳🇱","af":"🇯🇵","date":"2026-06-14","nicedate":"Jun 14, 2026","day":"Sunday","ist":"1:30 AM","et":"4:00 PM","stadium":"AT&T Stadium","city":"Dallas (Arlington)","country":"USA","capacity":80000,"venue":"AT&T Stadium, Arlington","result":null},{"no":11,"stage":"Group Stage","group":"E","home":"Ivory Coast","away":"Ecuador","hf":"🇨🇮","af":"🇪🇨","date":"2026-06-14","nicedate":"Jun 14, 2026","day":"Sunday","ist":"4:30 AM","et":"7:00 PM","stadium":"Lincoln Financial Field","city":"Philadelphia","country":"USA","capacity":69596,"venue":"Lincoln Financial Field, Philadelphia","result":null},{"no":12,"stage":"Group Stage","group":"F","home":"Sweden","away":"Tunisia","hf":"🇸🇪","af":"🇹🇳","date":"2026-06-14","nicedate":"Jun 14, 2026","day":"Sunday","ist":"7:30 AM","et":"10:00 PM","stadium":"Estadio BBVA","city":"Monterrey","country":"Mexico","capacity":53500,"venue":"Estadio BBVA, Monterrey","result":null},{"no":13,"stage":"Group Stage","group":"H","home":"Spain","away":"Cape Verde","hf":"🇪🇸","af":"🇨🇻","date":"2026-06-15","nicedate":"Jun 15, 2026","day":"Monday","ist":"9:30 PM","et":"12:00 PM","stadium":"Mercedes-Benz Stadium","city":"Atlanta","country":"USA","capacity":71000,"venue":"Mercedes-Benz Stadium, Atlanta","result":null},{"no":14,"stage":"Group Stage","group":"G","home":"Belgium","away":"Egypt","hf":"🇧🇪","af":"🇪🇬","date":"2026-06-15","nicedate":"Jun 15, 2026","day":"Monday","ist":"12:30 AM","et":"3:00 PM","stadium":"Lumen Field","city":"Seattle","country":"USA","capacity":68740,"venue":"Lumen Field, Seattle","result":null},{"no":15,"stage":"Group Stage","group":"H","home":"Saudi Arabia","away":"Uruguay","hf":"🇸🇦","af":"🇺🇾","date":"2026-06-15","nicedate":"Jun 15, 2026","day":"Monday","ist":"3:30 AM","et":"6:00 PM","stadium":"Hard Rock Stadium","city":"Miami","country":"USA","capacity":65326,"venue":"Hard Rock Stadium, Miami Gardens","result":null},{"no":16,"stage":"Group Stage","group":"G","home":"Iran","away":"New Zealand","hf":"🇮🇷","af":"🇳🇿","date":"2026-06-15","nicedate":"Jun 15, 2026","day":"Monday","ist":"6:30 AM","et":"9:00 PM","stadium":"SoFi Stadium","city":"Los Angeles (Inglewood)","country":"USA","capacity":70240,"venue":"SoFi Stadium, Inglewood","result":null},{"no":17,"stage":"Group Stage","group":"I","home":"France","away":"Senegal","hf":"🇫🇷","af":"🇸🇳","date":"2026-06-16","nicedate":"Jun 16, 2026","day":"Tuesday","ist":"12:30 AM","et":"3:00 PM","stadium":"MetLife Stadium","city":"New York / New Jersey","country":"USA","capacity":82500,"venue":"MetLife Stadium, East Rutherford","result":null},{"no":18,"stage":"Group Stage","group":"I","home":"Iraq","away":"Norway","hf":"🇮🇶","af":"🇳🇴","date":"2026-06-16","nicedate":"Jun 16, 2026","day":"Tuesday","ist":"3:30 AM","et":"6:00 PM","stadium":"Gillette Stadium","city":"Boston (Foxborough)","country":"USA","capacity":65878,"venue":"Gillette Stadium, Foxborough","result":null},{"no":19,"stage":"Group Stage","group":"J","home":"Argentina","away":"Algeria","hf":"🇦🇷","af":"🇩🇿","date":"2026-06-16","nicedate":"Jun 16, 2026","day":"Tuesday","ist":"6:30 AM","et":"9:00 PM","stadium":"Arrowhead Stadium","city":"Kansas City","country":"USA","capacity":76416,"venue":"Arrowhead Stadium, Kansas City","result":null},{"no":20,"stage":"Group Stage","group":"J","home":"Austria","away":"Jordan","hf":"🇦🇹","af":"🇯🇴","date":"2026-06-17","nicedate":"Jun 17, 2026","day":"Wednesday","ist":"9:30 AM","et":"12:00 AM","stadium":"Levi's Stadium","city":"San Francisco Bay Area (Santa Clara)","country":"USA","capacity":68500,"venue":"Levi’s Stadium, Santa Clara","result":null},{"no":21,"stage":"Group Stage","group":"K","home":"Portugal","away":"DR Congo","hf":"🇵🇹","af":"🇨🇩","date":"2026-06-17","nicedate":"Jun 17, 2026","day":"Wednesday","ist":"10:30 PM","et":"1:00 PM","stadium":"NRG Stadium","city":"Houston","country":"USA","capacity":72220,"venue":"NRG Stadium, Houston","result":null},{"no":22,"stage":"Group Stage","group":"L","home":"England","away":"Croatia","hf":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","af":"🇭🇷","date":"2026-06-17","nicedate":"Jun 17, 2026","day":"Wednesday","ist":"1:30 AM","et":"4:00 PM","stadium":"AT&T Stadium","city":"Dallas (Arlington)","country":"USA","capacity":80000,"venue":"AT&T Stadium, Arlington","result":null},{"no":23,"stage":"Group Stage","group":"L","home":"Ghana","away":"Panama","hf":"🇬🇭","af":"🇵🇦","date":"2026-06-17","nicedate":"Jun 17, 2026","day":"Wednesday","ist":"4:30 AM","et":"7:00 PM","stadium":"BMO Field","city":"Toronto","country":"Canada","capacity":45000,"venue":"BMO Field, Toronto","result":null},{"no":24,"stage":"Group Stage","group":"K","home":"Uzbekistan","away":"Colombia","hf":"🇺🇿","af":"🇨🇴","date":"2026-06-17","nicedate":"Jun 17, 2026","day":"Wednesday","ist":"7:30 AM","et":"10:00 PM","stadium":"Estadio Azteca","city":"Mexico City","country":"Mexico","capacity":87523,"venue":"Estadio Azteca, Mexico City","result":null},{"no":25,"stage":"Group Stage","group":"A","home":"Czechia","away":"South Africa","hf":"🇨🇿","af":"🇿🇦","date":"2026-06-18","nicedate":"Jun 18, 2026","day":"Thursday","ist":"9:30 PM","et":"12:00 PM","stadium":"Mercedes-Benz Stadium","city":"Atlanta","country":"USA","capacity":71000,"venue":"Mercedes-Benz Stadium, Atlanta","result":null},{"no":26,"stage":"Group Stage","group":"B","home":"Switzerland","away":"Bosnia and Herzegovina","hf":"🇨🇭","af":"🇧🇦","date":"2026-06-18","nicedate":"Jun 18, 2026","day":"Thursday","ist":"12:30 AM","et":"3:00 PM","stadium":"SoFi Stadium","city":"Los Angeles (Inglewood)","country":"USA","capacity":70240,"venue":"SoFi Stadium, Inglewood","result":null},{"no":27,"stage":"Group Stage","group":"B","home":"Canada","away":"Qatar","hf":"🇨🇦","af":"🇶🇦","date":"2026-06-18","nicedate":"Jun 18, 2026","day":"Thursday","ist":"3:30 AM","et":"6:00 PM","stadium":"BC Place","city":"Vancouver","country":"Canada","capacity":54500,"venue":"BC Place, Vancouver","result":null},{"no":28,"stage":"Group Stage","group":"A","home":"Mexico","away":"South Korea","hf":"🇲🇽","af":"🇰🇷","date":"2026-06-18","nicedate":"Jun 18, 2026","day":"Thursday","ist":"6:30 AM","et":"9:00 PM","stadium":"Estadio Akron","city":"Guadalajara (Zapopan)","country":"Mexico","capacity":48071,"venue":"Estadio Akron, Zapopan","result":null},{"no":29,"stage":"Group Stage","group":"D","home":"USA","away":"Australia","hf":"🇺🇸","af":"🇦🇺","date":"2026-06-19","nicedate":"Jun 19, 2026","day":"Friday","ist":"12:30 AM","et":"3:00 PM","stadium":"Lumen Field","city":"Seattle","country":"USA","capacity":68740,"venue":"Lumen Field, Seattle","result":null},{"no":30,"stage":"Group Stage","group":"C","home":"Scotland","away":"Morocco","hf":"🏴󠁧󠁢󠁳󠁣󠁴󠁿","af":"🇲🇦","date":"2026-06-19","nicedate":"Jun 19, 2026","day":"Friday","ist":"3:30 AM","et":"6:00 PM","stadium":"Gillette Stadium","city":"Boston (Foxborough)","country":"USA","capacity":65878,"venue":"Gillette Stadium, Foxborough","result":null},{"no":31,"stage":"Group Stage","group":"C","home":"Brazil","away":"Haiti","hf":"🇧🇷","af":"🇭🇹","date":"2026-06-19","nicedate":"Jun 19, 2026","day":"Friday","ist":"6:00 AM","et":"8:30 PM","stadium":"Lincoln Financial Field","city":"Philadelphia","country":"USA","capacity":69596,"venue":"Lincoln Financial Field, Philadelphia","result":null},{"no":32,"stage":"Group Stage","group":"D","home":"Türkiye","away":"Paraguay","hf":"🇹🇷","af":"🇵🇾","date":"2026-06-19","nicedate":"Jun 19, 2026","day":"Friday","ist":"8:30 AM","et":"11:00 PM","stadium":"Levi's Stadium","city":"San Francisco Bay Area (Santa Clara)","country":"USA","capacity":68500,"venue":"Levi’s Stadium, Santa Clara","result":null},{"no":33,"stage":"Group Stage","group":"F","home":"Netherlands","away":"Sweden","hf":"🇳🇱","af":"🇸🇪","date":"2026-06-20","nicedate":"Jun 20, 2026","day":"Saturday","ist":"10:30 PM","et":"1:00 PM","stadium":"NRG Stadium","city":"Houston","country":"USA","capacity":72220,"venue":"NRG Stadium, Houston","result":null},{"no":34,"stage":"Group Stage","group":"E","home":"Germany","away":"Ivory Coast","hf":"🇩🇪","af":"🇨🇮","date":"2026-06-20","nicedate":"Jun 20, 2026","day":"Saturday","ist":"1:30 AM","et":"4:00 PM","stadium":"BMO Field","city":"Toronto","country":"Canada","capacity":45000,"venue":"BMO Field, Toronto","result":null},{"no":35,"stage":"Group Stage","group":"E","home":"Ecuador","away":"Curaçao","hf":"🇪🇨","af":"🇨🇼","date":"2026-06-20","nicedate":"Jun 20, 2026","day":"Saturday","ist":"5:30 AM","et":"8:00 PM","stadium":"Arrowhead Stadium","city":"Kansas City","country":"USA","capacity":76416,"venue":"Arrowhead Stadium, Kansas City","result":null},{"no":36,"stage":"Group Stage","group":"F","home":"Tunisia","away":"Japan","hf":"🇹🇳","af":"🇯🇵","date":"2026-06-21","nicedate":"Jun 21, 2026","day":"Sunday","ist":"9:30 AM","et":"12:00 AM","stadium":"Estadio BBVA","city":"Monterrey","country":"Mexico","capacity":53500,"venue":"Estadio BBVA, Monterrey","result":null},{"no":37,"stage":"Group Stage","group":"H","home":"Spain","away":"Saudi Arabia","hf":"🇪🇸","af":"🇸🇦","date":"2026-06-21","nicedate":"Jun 21, 2026","day":"Sunday","ist":"9:30 PM","et":"12:00 PM","stadium":"Mercedes-Benz Stadium","city":"Atlanta","country":"USA","capacity":71000,"venue":"Mercedes-Benz Stadium, Atlanta","result":null},{"no":38,"stage":"Group Stage","group":"G","home":"Belgium","away":"Iran","hf":"🇧🇪","af":"🇮🇷","date":"2026-06-21","nicedate":"Jun 21, 2026","day":"Sunday","ist":"12:30 AM","et":"3:00 PM","stadium":"SoFi Stadium","city":"Los Angeles (Inglewood)","country":"USA","capacity":70240,"venue":"SoFi Stadium, Inglewood","result":null},{"no":39,"stage":"Group Stage","group":"H","home":"Uruguay","away":"Cape Verde","hf":"🇺🇾","af":"🇨🇻","date":"2026-06-21","nicedate":"Jun 21, 2026","day":"Sunday","ist":"3:30 AM","et":"6:00 PM","stadium":"Hard Rock Stadium","city":"Miami","country":"USA","capacity":65326,"venue":"Hard Rock Stadium, Miami Gardens","result":null},{"no":40,"stage":"Group Stage","group":"G","home":"New Zealand","away":"Egypt","hf":"🇳🇿","af":"🇪🇬","date":"2026-06-21","nicedate":"Jun 21, 2026","day":"Sunday","ist":"6:30 AM","et":"9:00 PM","stadium":"BC Place","city":"Vancouver","country":"Canada","capacity":54500,"venue":"BC Place, Vancouver","result":null},{"no":41,"stage":"Group Stage","group":"J","home":"Argentina","away":"Austria","hf":"🇦🇷","af":"🇦🇹","date":"2026-06-22","nicedate":"Jun 22, 2026","day":"Monday","ist":"10:30 PM","et":"1:00 PM","stadium":"AT&T Stadium","city":"Dallas (Arlington)","country":"USA","capacity":80000,"venue":"AT&T Stadium, Arlington","result":null},{"no":42,"stage":"Group Stage","group":"I","home":"France","away":"Iraq","hf":"🇫🇷","af":"🇮🇶","date":"2026-06-22","nicedate":"Jun 22, 2026","day":"Monday","ist":"2:30 AM","et":"5:00 PM","stadium":"Lincoln Financial Field","city":"Philadelphia","country":"USA","capacity":69596,"venue":"Lincoln Financial Field, Philadelphia","result":null},{"no":43,"stage":"Group Stage","group":"I","home":"Norway","away":"Senegal","hf":"🇳🇴","af":"🇸🇳","date":"2026-06-22","nicedate":"Jun 22, 2026","day":"Monday","ist":"5:30 AM","et":"8:00 PM","stadium":"MetLife Stadium","city":"New York / New Jersey","country":"USA","capacity":82500,"venue":"MetLife Stadium, East Rutherford","result":null},{"no":44,"stage":"Group Stage","group":"J","home":"Jordan","away":"Algeria","hf":"🇯🇴","af":"🇩🇿","date":"2026-06-22","nicedate":"Jun 22, 2026","day":"Monday","ist":"8:30 AM","et":"11:00 PM","stadium":"Levi's Stadium","city":"San Francisco Bay Area (Santa Clara)","country":"USA","capacity":68500,"venue":"Levi’s Stadium, Santa Clara","result":null},{"no":45,"stage":"Group Stage","group":"K","home":"Portugal","away":"Uzbekistan","hf":"🇵🇹","af":"🇺🇿","date":"2026-06-23","nicedate":"Jun 23, 2026","day":"Tuesday","ist":"10:30 PM","et":"1:00 PM","stadium":"NRG Stadium","city":"Houston","country":"USA","capacity":72220,"venue":"NRG Stadium, Houston","result":null},{"no":46,"stage":"Group Stage","group":"L","home":"England","away":"Ghana","hf":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","af":"🇬🇭","date":"2026-06-23","nicedate":"Jun 23, 2026","day":"Tuesday","ist":"1:30 AM","et":"4:00 PM","stadium":"Gillette Stadium","city":"Boston (Foxborough)","country":"USA","capacity":65878,"venue":"Gillette Stadium, Foxborough","result":null},{"no":47,"stage":"Group Stage","group":"L","home":"Panama","away":"Croatia","hf":"🇵🇦","af":"🇭🇷","date":"2026-06-23","nicedate":"Jun 23, 2026","day":"Tuesday","ist":"4:30 AM","et":"7:00 PM","stadium":"BMO Field","city":"Toronto","country":"Canada","capacity":45000,"venue":"BMO Field, Toronto","result":null},{"no":48,"stage":"Group Stage","group":"K","home":"Colombia","away":"DR Congo","hf":"🇨🇴","af":"🇨🇩","date":"2026-06-23","nicedate":"Jun 23, 2026","day":"Tuesday","ist":"7:30 AM","et":"10:00 PM","stadium":"Estadio Akron","city":"Guadalajara (Zapopan)","country":"Mexico","capacity":48071,"venue":"Estadio Akron, Zapopan","result":null},{"no":49,"stage":"Group Stage","group":"B","home":"Switzerland","away":"Canada","hf":"🇨🇭","af":"🇨🇦","date":"2026-06-24","nicedate":"Jun 24, 2026","day":"Wednesday","ist":"12:30 AM","et":"3:00 PM","stadium":"BC Place","city":"Vancouver","country":"Canada","capacity":54500,"venue":"BC Place, Vancouver","result":null},{"no":50,"stage":"Group Stage","group":"B","home":"Bosnia and Herzegovina","away":"Qatar","hf":"🇧🇦","af":"🇶🇦","date":"2026-06-24","nicedate":"Jun 24, 2026","day":"Wednesday","ist":"12:30 AM","et":"3:00 PM","stadium":"Lumen Field","city":"Seattle","country":"USA","capacity":68740,"venue":"Lumen Field, Seattle","result":null},{"no":51,"stage":"Group Stage","group":"C","home":"Scotland","away":"Brazil","hf":"🏴󠁧󠁢󠁳󠁣󠁴󠁿","af":"🇧🇷","date":"2026-06-24","nicedate":"Jun 24, 2026","day":"Wednesday","ist":"3:30 AM","et":"6:00 PM","stadium":"Hard Rock Stadium","city":"Miami","country":"USA","capacity":65326,"venue":"Hard Rock Stadium, Miami Gardens","result":null},{"no":52,"stage":"Group Stage","group":"C","home":"Morocco","away":"Haiti","hf":"🇲🇦","af":"🇭🇹","date":"2026-06-24","nicedate":"Jun 24, 2026","day":"Wednesday","ist":"3:30 AM","et":"6:00 PM","stadium":"Mercedes-Benz Stadium","city":"Atlanta","country":"USA","capacity":71000,"venue":"Mercedes-Benz Stadium, Atlanta","result":null},{"no":53,"stage":"Group Stage","group":"A","home":"Czechia","away":"Mexico","hf":"🇨🇿","af":"🇲🇽","date":"2026-06-24","nicedate":"Jun 24, 2026","day":"Wednesday","ist":"6:30 AM","et":"9:00 PM","stadium":"Estadio Azteca","city":"Mexico City","country":"Mexico","capacity":87523,"venue":"Estadio Azteca, Mexico City","result":null},{"no":54,"stage":"Group Stage","group":"A","home":"South Africa","away":"South Korea","hf":"🇿🇦","af":"🇰🇷","date":"2026-06-24","nicedate":"Jun 24, 2026","day":"Wednesday","ist":"6:30 AM","et":"9:00 PM","stadium":"Estadio BBVA","city":"Monterrey","country":"Mexico","capacity":53500,"venue":"Estadio BBVA, Monterrey","result":null},{"no":55,"stage":"Group Stage","group":"E","home":"Curaçao","away":"Ivory Coast","hf":"🇨🇼","af":"🇨🇮","date":"2026-06-25","nicedate":"Jun 25, 2026","day":"Thursday","ist":"1:30 AM","et":"4:00 PM","stadium":"Lincoln Financial Field","city":"Philadelphia","country":"USA","capacity":69596,"venue":"Lincoln Financial Field, Philadelphia","result":null},{"no":56,"stage":"Group Stage","group":"E","home":"Ecuador","away":"Germany","hf":"🇪🇨","af":"🇩🇪","date":"2026-06-25","nicedate":"Jun 25, 2026","day":"Thursday","ist":"1:30 AM","et":"4:00 PM","stadium":"MetLife Stadium","city":"New York / New Jersey","country":"USA","capacity":82500,"venue":"MetLife Stadium, East Rutherford","result":null},{"no":57,"stage":"Group Stage","group":"F","home":"Japan","away":"Sweden","hf":"🇯🇵","af":"🇸🇪","date":"2026-06-25","nicedate":"Jun 25, 2026","day":"Thursday","ist":"4:30 AM","et":"7:00 PM","stadium":"AT&T Stadium","city":"Dallas (Arlington)","country":"USA","capacity":80000,"venue":"AT&T Stadium, Arlington","result":null},{"no":58,"stage":"Group Stage","group":"F","home":"Tunisia","away":"Netherlands","hf":"🇹🇳","af":"🇳🇱","date":"2026-06-25","nicedate":"Jun 25, 2026","day":"Thursday","ist":"4:30 AM","et":"7:00 PM","stadium":"Arrowhead Stadium","city":"Kansas City","country":"USA","capacity":76416,"venue":"Arrowhead Stadium, Kansas City","result":null},{"no":59,"stage":"Group Stage","group":"D","home":"Türkiye","away":"USA","hf":"🇹🇷","af":"🇺🇸","date":"2026-06-25","nicedate":"Jun 25, 2026","day":"Thursday","ist":"7:30 AM","et":"10:00 PM","stadium":"SoFi Stadium","city":"Los Angeles (Inglewood)","country":"USA","capacity":70240,"venue":"SoFi Stadium, Inglewood","result":null},{"no":60,"stage":"Group Stage","group":"D","home":"Paraguay","away":"Australia","hf":"🇵🇾","af":"🇦🇺","date":"2026-06-25","nicedate":"Jun 25, 2026","day":"Thursday","ist":"7:30 AM","et":"10:00 PM","stadium":"Levi's Stadium","city":"San Francisco Bay Area (Santa Clara)","country":"USA","capacity":68500,"venue":"Levi’s Stadium, Santa Clara","result":null},{"no":61,"stage":"Group Stage","group":"I","home":"Norway","away":"France","hf":"🇳🇴","af":"🇫🇷","date":"2026-06-26","nicedate":"Jun 26, 2026","day":"Friday","ist":"12:30 AM","et":"3:00 PM","stadium":"Gillette Stadium","city":"Boston (Foxborough)","country":"USA","capacity":65878,"venue":"Gillette Stadium, Foxborough","result":null},{"no":62,"stage":"Group Stage","group":"I","home":"Senegal","away":"Iraq","hf":"🇸🇳","af":"🇮🇶","date":"2026-06-26","nicedate":"Jun 26, 2026","day":"Friday","ist":"12:30 AM","et":"3:00 PM","stadium":"BMO Field","city":"Toronto","country":"Canada","capacity":45000,"venue":"BMO Field, Toronto","result":null},{"no":63,"stage":"Group Stage","group":"H","home":"Cape Verde","away":"Saudi Arabia","hf":"🇨🇻","af":"🇸🇦","date":"2026-06-26","nicedate":"Jun 26, 2026","day":"Friday","ist":"5:30 AM","et":"8:00 PM","stadium":"NRG Stadium","city":"Houston","country":"USA","capacity":72220,"venue":"NRG Stadium, Houston","result":null},{"no":64,"stage":"Group Stage","group":"H","home":"Uruguay","away":"Spain","hf":"🇺🇾","af":"🇪🇸","date":"2026-06-26","nicedate":"Jun 26, 2026","day":"Friday","ist":"5:30 AM","et":"8:00 PM","stadium":"Estadio Akron","city":"Guadalajara (Zapopan)","country":"Mexico","capacity":48071,"venue":"Estadio Akron, Zapopan","result":null},{"no":65,"stage":"Group Stage","group":"G","home":"Egypt","away":"Iran","hf":"🇪🇬","af":"🇮🇷","date":"2026-06-26","nicedate":"Jun 26, 2026","day":"Friday","ist":"8:30 AM","et":"11:00 PM","stadium":"Lumen Field","city":"Seattle","country":"USA","capacity":68740,"venue":"Lumen Field, Seattle","result":null},{"no":66,"stage":"Group Stage","group":"G","home":"New Zealand","away":"Belgium","hf":"🇳🇿","af":"🇧🇪","date":"2026-06-26","nicedate":"Jun 26, 2026","day":"Friday","ist":"8:30 AM","et":"11:00 PM","stadium":"BC Place","city":"Vancouver","country":"Canada","capacity":54500,"venue":"BC Place, Vancouver","result":null},{"no":67,"stage":"Group Stage","group":"L","home":"Panama","away":"England","hf":"🇵🇦","af":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","date":"2026-06-27","nicedate":"Jun 27, 2026","day":"Saturday","ist":"2:30 AM","et":"5:00 PM","stadium":"MetLife Stadium","city":"New York / New Jersey","country":"USA","capacity":82500,"venue":"MetLife Stadium, East Rutherford","result":null},{"no":68,"stage":"Group Stage","group":"L","home":"Croatia","away":"Ghana","hf":"🇭🇷","af":"🇬🇭","date":"2026-06-27","nicedate":"Jun 27, 2026","day":"Saturday","ist":"2:30 AM","et":"5:00 PM","stadium":"Lincoln Financial Field","city":"Philadelphia","country":"USA","capacity":69596,"venue":"Lincoln Financial Field, Philadelphia","result":null},{"no":69,"stage":"Group Stage","group":"K","home":"Colombia","away":"Portugal","hf":"🇨🇴","af":"🇵🇹","date":"2026-06-27","nicedate":"Jun 27, 2026","day":"Saturday","ist":"5:00 AM","et":"7:30 PM","stadium":"Hard Rock Stadium","city":"Miami","country":"USA","capacity":65326,"venue":"Hard Rock Stadium, Miami Gardens","result":null},{"no":70,"stage":"Group Stage","group":"K","home":"DR Congo","away":"Uzbekistan","hf":"🇨🇩","af":"🇺🇿","date":"2026-06-27","nicedate":"Jun 27, 2026","day":"Saturday","ist":"5:00 AM","et":"7:30 PM","stadium":"Mercedes-Benz Stadium","city":"Atlanta","country":"USA","capacity":71000,"venue":"Mercedes-Benz Stadium, Atlanta","result":null},{"no":71,"stage":"Group Stage","group":"J","home":"Algeria","away":"Austria","hf":"🇩🇿","af":"🇦🇹","date":"2026-06-27","nicedate":"Jun 27, 2026","day":"Saturday","ist":"7:30 AM","et":"10:00 PM","stadium":"Arrowhead Stadium","city":"Kansas City","country":"USA","capacity":76416,"venue":"Arrowhead Stadium, Kansas City","result":null},{"no":72,"stage":"Group Stage","group":"J","home":"Jordan","away":"Argentina","hf":"🇯🇴","af":"🇦🇷","date":"2026-06-27","nicedate":"Jun 27, 2026","day":"Saturday","ist":"7:30 AM","et":"10:00 PM","stadium":"AT&T Stadium","city":"Dallas (Arlington)","country":"USA","capacity":80000,"venue":"AT&T Stadium, Arlington","result":null},{"no":73,"stage":"Round of 32","group":"","home":"Runner-up A","away":"Runner-up B","hf":"🏆","af":"🏆","date":"2026-06-28","nicedate":"Jun 28, 2026","day":"Sunday","ist":"12:30 AM","et":"3:00 PM","stadium":"SoFi Stadium","city":"Los Angeles (Inglewood)","country":"USA","capacity":70240,"venue":"SoFi Stadium, Inglewood","result":null},{"no":76,"stage":"Round of 32","group":"","home":"Winner C","away":"Runner-up F","hf":"🏆","af":"🏆","date":"2026-06-29","nicedate":"Jun 29, 2026","day":"Monday","ist":"10:30 PM","et":"1:00 PM","stadium":"NRG Stadium","city":"Houston","country":"USA","capacity":72220,"venue":"NRG Stadium, Houston","result":null},{"no":74,"stage":"Round of 32","group":"","home":"Winner E","away":"Best 3rd (A/B/C/D/F)","hf":"🏆","af":"🏆","date":"2026-06-29","nicedate":"Jun 29, 2026","day":"Monday","ist":"2:00 AM","et":"4:30 PM","stadium":"Gillette Stadium","city":"Boston (Foxborough)","country":"USA","capacity":65878,"venue":"Gillette Stadium, Foxborough","result":null},{"no":75,"stage":"Round of 32","group":"","home":"Winner F","away":"Runner-up C","hf":"🏆","af":"🏆","date":"2026-06-29","nicedate":"Jun 29, 2026","day":"Monday","ist":"6:30 AM","et":"9:00 PM","stadium":"Estadio BBVA","city":"Monterrey","country":"Mexico","capacity":53500,"venue":"Estadio BBVA, Monterrey","result":null},{"no":78,"stage":"Round of 32","group":"","home":"Runner-up E","away":"Runner-up I","hf":"🏆","af":"🏆","date":"2026-06-30","nicedate":"Jun 30, 2026","day":"Tuesday","ist":"10:30 PM","et":"1:00 PM","stadium":"AT&T Stadium","city":"Dallas (Arlington)","country":"USA","capacity":80000,"venue":"AT&T Stadium, Arlington","result":null},{"no":77,"stage":"Round of 32","group":"","home":"Winner I","away":"Best 3rd (C/D/F/G/H)","hf":"🏆","af":"🏆","date":"2026-06-30","nicedate":"Jun 30, 2026","day":"Tuesday","ist":"2:30 AM","et":"5:00 PM","stadium":"MetLife Stadium","city":"New York / New Jersey","country":"USA","capacity":82500,"venue":"MetLife Stadium, East Rutherford","result":null},{"no":79,"stage":"Round of 32","group":"","home":"Winner A","away":"Best 3rd (C/E/F/H/I)","hf":"🏆","af":"🏆","date":"2026-06-30","nicedate":"Jun 30, 2026","day":"Tuesday","ist":"6:30 AM","et":"9:00 PM","stadium":"Estadio Azteca","city":"Mexico City","country":"Mexico","capacity":87523,"venue":"Estadio Azteca, Mexico City","result":null},{"no":80,"stage":"Round of 32","group":"","home":"Winner L","away":"Best 3rd (E/H/I/J/K)","hf":"🏆","af":"🏆","date":"2026-07-01","nicedate":"Jul 01, 2026","day":"Wednesday","ist":"9:30 PM","et":"12:00 PM","stadium":"Mercedes-Benz Stadium","city":"Atlanta","country":"USA","capacity":71000,"venue":"Mercedes-Benz Stadium, Atlanta","result":null},{"no":82,"stage":"Round of 32","group":"","home":"Winner G","away":"Best 3rd (A/E/H/I/J)","hf":"🏆","af":"🏆","date":"2026-07-01","nicedate":"Jul 01, 2026","day":"Wednesday","ist":"1:30 AM","et":"4:00 PM","stadium":"Lumen Field","city":"Seattle","country":"USA","capacity":68740,"venue":"Lumen Field, Seattle","result":null},{"no":81,"stage":"Round of 32","group":"","home":"Winner D","away":"Best 3rd (B/E/F/I/J)","hf":"🏆","af":"🏆","date":"2026-07-01","nicedate":"Jul 01, 2026","day":"Wednesday","ist":"5:30 AM","et":"8:00 PM","stadium":"Levi's Stadium","city":"San Francisco Bay Area (Santa Clara)","country":"USA","capacity":68500,"venue":"Levi’s Stadium, Santa Clara","result":null},{"no":84,"stage":"Round of 32","group":"","home":"Winner H","away":"Runner-up J","hf":"🏆","af":"🏆","date":"2026-07-02","nicedate":"Jul 02, 2026","day":"Thursday","ist":"12:30 AM","et":"3:00 PM","stadium":"SoFi Stadium","city":"Los Angeles (Inglewood)","country":"USA","capacity":70240,"venue":"SoFi Stadium, Inglewood","result":null},{"no":83,"stage":"Round of 32","group":"","home":"Runner-up K","away":"Runner-up L","hf":"🏆","af":"🏆","date":"2026-07-02","nicedate":"Jul 02, 2026","day":"Thursday","ist":"4:30 AM","et":"7:00 PM","stadium":"BMO Field","city":"Toronto","country":"Canada","capacity":45000,"venue":"BMO Field, Toronto","result":null},{"no":85,"stage":"Round of 32","group":"","home":"Winner B","away":"Best 3rd (E/F/G/I/J)","hf":"🏆","af":"🏆","date":"2026-07-02","nicedate":"Jul 02, 2026","day":"Thursday","ist":"8:30 AM","et":"11:00 PM","stadium":"BC Place","city":"Vancouver","country":"Canada","capacity":54500,"venue":"BC Place, Vancouver","result":null},{"no":88,"stage":"Round of 32","group":"","home":"Runner-up D","away":"Runner-up G","hf":"🏆","af":"🏆","date":"2026-07-03","nicedate":"Jul 03, 2026","day":"Friday","ist":"11:30 PM","et":"2:00 PM","stadium":"AT&T Stadium","city":"Dallas (Arlington)","country":"USA","capacity":80000,"venue":"AT&T Stadium, Arlington","result":null},{"no":86,"stage":"Round of 32","group":"","home":"Winner J","away":"Runner-up H","hf":"🏆","af":"🏆","date":"2026-07-03","nicedate":"Jul 03, 2026","day":"Friday","ist":"3:30 AM","et":"6:00 PM","stadium":"Hard Rock Stadium","city":"Miami","country":"USA","capacity":65326,"venue":"Hard Rock Stadium, Miami Gardens","result":null},{"no":87,"stage":"Round of 32","group":"","home":"Winner K","away":"Best 3rd (D/E/I/J/L)","hf":"🏆","af":"🏆","date":"2026-07-03","nicedate":"Jul 03, 2026","day":"Friday","ist":"7:00 AM","et":"9:30 PM","stadium":"Arrowhead Stadium","city":"Kansas City","country":"USA","capacity":76416,"venue":"Arrowhead Stadium, Kansas City","result":null},{"no":90,"stage":"Round of 16","group":"","home":"Winner M73","away":"Winner M75","hf":"🏆","af":"🏆","date":"2026-07-04","nicedate":"Jul 04, 2026","day":"Saturday","ist":"10:30 PM","et":"1:00 PM","stadium":"NRG Stadium","city":"Houston","country":"USA","capacity":72220,"venue":"NRG Stadium, Houston","result":null},{"no":89,"stage":"Round of 16","group":"","home":"Winner M74","away":"Winner M77","hf":"🏆","af":"🏆","date":"2026-07-04","nicedate":"Jul 04, 2026","day":"Saturday","ist":"2:30 AM","et":"5:00 PM","stadium":"Lincoln Financial Field","city":"Philadelphia","country":"USA","capacity":69596,"venue":"Lincoln Financial Field, Philadelphia","result":null},{"no":91,"stage":"Round of 16","group":"","home":"Winner M76","away":"Winner M78","hf":"🏆","af":"🏆","date":"2026-07-05","nicedate":"Jul 05, 2026","day":"Sunday","ist":"1:30 AM","et":"4:00 PM","stadium":"MetLife Stadium","city":"New York / New Jersey","country":"USA","capacity":82500,"venue":"MetLife Stadium, East Rutherford","result":null},{"no":92,"stage":"Round of 16","group":"","home":"Winner M79","away":"Winner M80","hf":"🏆","af":"🏆","date":"2026-07-05","nicedate":"Jul 05, 2026","day":"Sunday","ist":"5:30 AM","et":"8:00 PM","stadium":"Estadio Azteca","city":"Mexico City","country":"Mexico","capacity":87523,"venue":"Estadio Azteca, Mexico City","result":null},{"no":93,"stage":"Round of 16","group":"","home":"Winner M83","away":"Winner M84","hf":"🏆","af":"🏆","date":"2026-07-06","nicedate":"Jul 06, 2026","day":"Monday","ist":"12:30 AM","et":"3:00 PM","stadium":"AT&T Stadium","city":"Dallas (Arlington)","country":"USA","capacity":80000,"venue":"AT&T Stadium, Arlington","result":null},{"no":94,"stage":"Round of 16","group":"","home":"Winner M81","away":"Winner M82","hf":"🏆","af":"🏆","date":"2026-07-06","nicedate":"Jul 06, 2026","day":"Monday","ist":"5:30 AM","et":"8:00 PM","stadium":"Lumen Field","city":"Seattle","country":"USA","capacity":68740,"venue":"Lumen Field, Seattle","result":null},{"no":95,"stage":"Round of 16","group":"","home":"Winner M86","away":"Winner M88","hf":"🏆","af":"🏆","date":"2026-07-07","nicedate":"Jul 07, 2026","day":"Tuesday","ist":"9:30 PM","et":"12:00 PM","stadium":"Mercedes-Benz Stadium","city":"Atlanta","country":"USA","capacity":71000,"venue":"Mercedes-Benz Stadium, Atlanta","result":null},{"no":96,"stage":"Round of 16","group":"","home":"Winner M85","away":"Winner M87","hf":"🏆","af":"🏆","date":"2026-07-07","nicedate":"Jul 07, 2026","day":"Tuesday","ist":"1:30 AM","et":"4:00 PM","stadium":"BC Place","city":"Vancouver","country":"Canada","capacity":54500,"venue":"BC Place, Vancouver","result":null},{"no":97,"stage":"Quarter Final","group":"","home":"Winner M89","away":"Winner M90","hf":"🏆","af":"🏆","date":"2026-07-09","nicedate":"Jul 09, 2026","day":"Thursday","ist":"1:30 AM","et":"4:00 PM","stadium":"Gillette Stadium","city":"Boston (Foxborough)","country":"USA","capacity":65878,"venue":"Gillette Stadium, Foxborough","result":null},{"no":98,"stage":"Quarter Final","group":"","home":"Winner M93","away":"Winner M94","hf":"🏆","af":"🏆","date":"2026-07-10","nicedate":"Jul 10, 2026","day":"Friday","ist":"12:30 AM","et":"3:00 PM","stadium":"SoFi Stadium","city":"Los Angeles (Inglewood)","country":"USA","capacity":70240,"venue":"SoFi Stadium, Inglewood","result":null},{"no":99,"stage":"Quarter Final","group":"","home":"Winner M91","away":"Winner M92","hf":"🏆","af":"🏆","date":"2026-07-11","nicedate":"Jul 11, 2026","day":"Saturday","ist":"2:30 AM","et":"5:00 PM","stadium":"Hard Rock Stadium","city":"Miami","country":"USA","capacity":65326,"venue":"Hard Rock Stadium, Miami Gardens","result":null},{"no":100,"stage":"Quarter Final","group":"","home":"Winner M95","away":"Winner M96","hf":"🏆","af":"🏆","date":"2026-07-11","nicedate":"Jul 11, 2026","day":"Saturday","ist":"6:30 AM","et":"9:00 PM","stadium":"Arrowhead Stadium","city":"Kansas City","country":"USA","capacity":76416,"venue":"Arrowhead Stadium, Kansas City","result":null},{"no":101,"stage":"Semi Final","group":"","home":"Winner M97","away":"Winner M98","hf":"🏆","af":"🏆","date":"2026-07-14","nicedate":"Jul 14, 2026","day":"Tuesday","ist":"12:30 AM","et":"3:00 PM","stadium":"AT&T Stadium","city":"Dallas (Arlington)","country":"USA","capacity":80000,"venue":"AT&T Stadium, Arlington (Dallas)","result":null},{"no":102,"stage":"Semi Final","group":"","home":"Winner M99","away":"Winner M100","hf":"🏆","af":"🏆","date":"2026-07-15","nicedate":"Jul 15, 2026","day":"Wednesday","ist":"12:30 AM","et":"3:00 PM","stadium":"Mercedes-Benz Stadium","city":"Atlanta","country":"USA","capacity":71000,"venue":"Mercedes-Benz Stadium, Atlanta","result":null},{"no":103,"stage":"Third Place","group":"","home":"Loser M101","away":"Loser M102","hf":"🏆","af":"🏆","date":"2026-07-18","nicedate":"Jul 18, 2026","day":"Saturday","ist":"2:30 AM","et":"5:00 PM","stadium":"Hard Rock Stadium","city":"Miami","country":"USA","capacity":65326,"venue":"Hard Rock Stadium, Miami Gardens","result":null},{"no":104,"stage":"Final","group":"","home":"Winner M101","away":"Winner M102","hf":"🏆","af":"🏆","date":"2026-07-19","nicedate":"Jul 19, 2026","day":"Sunday","ist":"12:30 AM","et":"3:00 PM","stadium":"MetLife Stadium","city":"New York / New Jersey","country":"USA","capacity":82500,"venue":"MetLife Stadium, East Rutherford, NJ","result":null}],"stadiums":[{"name":"Estadio Azteca","city":"Mexico City","country":"Mexico","capacity":87523,"hosted":5},{"name":"MetLife Stadium","city":"New York / New Jersey","country":"USA","capacity":82500,"hosted":8},{"name":"AT&T Stadium","city":"Dallas (Arlington)","country":"USA","capacity":80000,"hosted":9},{"name":"Arrowhead Stadium","city":"Kansas City","country":"USA","capacity":76416,"hosted":6},{"name":"NRG Stadium","city":"Houston","country":"USA","capacity":72220,"hosted":7},{"name":"Mercedes-Benz Stadium","city":"Atlanta","country":"USA","capacity":71000,"hosted":8},{"name":"SoFi Stadium","city":"Los Angeles (Inglewood)","country":"USA","capacity":70240,"hosted":8},{"name":"Lincoln Financial Field","city":"Philadelphia","country":"USA","capacity":69596,"hosted":6},{"name":"Lumen Field","city":"Seattle","country":"USA","capacity":68740,"hosted":6},{"name":"Levi's Stadium","city":"San Francisco Bay Area (Santa Clara)","country":"USA","capacity":68500,"hosted":6},{"name":"Gillette Stadium","city":"Boston (Foxborough)","country":"USA","capacity":65878,"hosted":7},{"name":"Hard Rock Stadium","city":"Miami","country":"USA","capacity":65326,"hosted":7},{"name":"BC Place","city":"Vancouver","country":"Canada","capacity":54500,"hosted":7},{"name":"Estadio BBVA","city":"Monterrey","country":"Mexico","capacity":53500,"hosted":4},{"name":"Estadio Akron","city":"Guadalajara (Zapopan)","country":"Mexico","capacity":48071,"hosted":4},{"name":"BMO Field","city":"Toronto","country":"Canada","capacity":45000,"hosted":6}],"teams":{"Mexico":{"name":"Mexico","group":"A","rank":16,"coach":"Javier Aguirre","captain":"Edson Álvarez"},"South Africa":{"name":"South Africa","group":"A","rank":60,"coach":"Hugo Broos","captain":"Ronwen Williams"},"South Korea":{"name":"South Korea","group":"A","rank":23,"coach":"Hong Myung-bo","captain":"Son Heung-min"},"Czechia":{"name":"Czechia","group":"A","rank":45,"coach":"Ivan Hašek","captain":"Tomáš Souček"},"Canada":{"name":"Canada","group":"B","rank":27,"coach":"Jesse Marsch","captain":"Alphonso Davies"},"Bosnia and Herzegovina":{"name":"Bosnia and Herzegovina","group":"B","rank":74,"coach":"Sergej Barbarez","captain":"Edin Džeko"},"Qatar":{"name":"Qatar","group":"B","rank":52,"coach":"Julen Lopetegui","captain":"Hassan Al-Haydos"},"Switzerland":{"name":"Switzerland","group":"B","rank":17,"coach":"Murat Yakin","captain":"Granit Xhaka"},"Brazil":{"name":"Brazil","group":"C","rank":5,"coach":"Carlo Ancelotti","captain":"Marquinhos"},"Morocco":{"name":"Morocco","group":"C","rank":12,"coach":"Walid Regragui","captain":"Achraf Hakimi"},"Haiti":{"name":"Haiti","group":"C","rank":83,"coach":"Sébastien Migné","captain":"Duckens Nazon"},"Scotland":{"name":"Scotland","group":"C","rank":41,"coach":"Steve Clarke","captain":"Andrew Robertson"},"USA":{"name":"USA","group":"D","rank":15,"coach":"Mauricio Pochettino","captain":"Christian Pulisic"},"Paraguay":{"name":"Paraguay","group":"D","rank":42,"coach":"Gustavo Alfaro","captain":"Gustavo Gómez"},"Australia":{"name":"Australia","group":"D","rank":25,"coach":"Tony Popovic","captain":"Mathew Ryan"},"Türkiye":{"name":"Türkiye","group":"D","rank":26,"coach":"Vincenzo Montella","captain":"Hakan Çalhanoğlu"},"Germany":{"name":"Germany","group":"E","rank":10,"coach":"Julian Nagelsmann","captain":"Joshua Kimmich"},"Curaçao":{"name":"Curaçao","group":"E","rank":82,"coach":"Dick Advocaat","captain":"Leandro Bacuna"},"Ivory Coast":{"name":"Ivory Coast","group":"E","rank":40,"coach":"Emerse Faé","captain":"Franck Kessié"},"Ecuador":{"name":"Ecuador","group":"E","rank":24,"coach":"Sebastián Beccacece","captain":"Enner Valencia"},"Netherlands":{"name":"Netherlands","group":"F","rank":7,"coach":"Ronald Koeman","captain":"Virgil van Dijk"},"Japan":{"name":"Japan","group":"F","rank":18,"coach":"Hajime Moriyasu","captain":"Wataru Endō"},"Sweden":{"name":"Sweden","group":"F","rank":33,"coach":"Graham Potter","captain":"Victor Lindelöf"},"Tunisia":{"name":"Tunisia","group":"F","rank":43,"coach":"Sami Trabelsi","captain":"Youssef Msakni"},"Belgium":{"name":"Belgium","group":"G","rank":8,"coach":"Rudi García","captain":"Kevin De Bruyne"},"Egypt":{"name":"Egypt","group":"G","rank":31,"coach":"Hossam Hassan","captain":"Mohamed Salah"},"Iran":{"name":"Iran","group":"G","rank":20,"coach":"Amir Ghalenoei","captain":"Alireza Jahanbakhsh"},"New Zealand":{"name":"New Zealand","group":"G","rank":86,"coach":"Darren Bazeley","captain":"Chris Wood"},"Spain":{"name":"Spain","group":"H","rank":1,"coach":"Luis de la Fuente","captain":"Álvaro Morata"},"Cape Verde":{"name":"Cape Verde","group":"H","rank":70,"coach":"Pedro Leitão Brito (Bubista)","captain":"Ryan Mendes"},"Saudi Arabia":{"name":"Saudi Arabia","group":"H","rank":58,"coach":"Hervé Renard","captain":"Salem Al-Dawsari"},"Uruguay":{"name":"Uruguay","group":"H","rank":14,"coach":"Marcelo Bielsa","captain":"Federico Valverde"},"France":{"name":"France","group":"I","rank":3,"coach":"Didier Deschamps","captain":"Kylian Mbappé"},"Senegal":{"name":"Senegal","group":"I","rank":19,"coach":"Pape Thiaw","captain":"Kalidou Koulibaly"},"Iraq":{"name":"Iraq","group":"I","rank":58,"coach":"Graham Arnold","captain":"Aymen Hussein"},"Norway":{"name":"Norway","group":"I","rank":28,"coach":"Ståle Solbakken","captain":"Martin Ødegaard"},"Argentina":{"name":"Argentina","group":"J","rank":2,"coach":"Lionel Scaloni","captain":"Lionel Messi"},"Algeria":{"name":"Algeria","group":"J","rank":44,"coach":"Vladimir Petković","captain":"Riyad Mahrez"},"Austria":{"name":"Austria","group":"J","rank":22,"coach":"Ralf Rangnick","captain":"Marcel Sabitzer"},"Jordan":{"name":"Jordan","group":"J","rank":64,"coach":"Jamal Sellami","captain":"Yazan Al-Naimat"},"Portugal":{"name":"Portugal","group":"K","rank":6,"coach":"Roberto Martínez","captain":"Cristiano Ronaldo"},"DR Congo":{"name":"DR Congo","group":"K","rank":57,"coach":"Sébastien Desabre","captain":"Chancel Mbemba"},"Uzbekistan":{"name":"Uzbekistan","group":"K","rank":54,"coach":"Timur Kapadze","captain":"Eldor Shomurodov"},"Colombia":{"name":"Colombia","group":"K","rank":13,"coach":"Néstor Lorenzo","captain":"James Rodríguez"},"England":{"name":"England","group":"L","rank":4,"coach":"Thomas Tuchel","captain":"Harry Kane"},"Croatia":{"name":"Croatia","group":"L","rank":11,"coach":"Zlatko Dalić","captain":"Luka Modrić"},"Ghana":{"name":"Ghana","group":"L","rank":73,"coach":"Otto Addo","captain":"Mohammed Kudus"},"Panama":{"name":"Panama","group":"L","rank":32,"coach":"Thomas Christiansen","captain":"Aníbal Godoy"}}};
+const MATCHES = DATA.matches, STADIUMS = DATA.stadiums, TEAMS = DATA.teams;
+
+/* host-country accent for a team's group: derive from any match the team plays that is in a host country, else by group color */
+function hostAccent(country){
+  if(country==='Mexico')return 'linear-gradient(135deg,#16a34a,#0c5c2c)';
+  if(country==='Canada')return 'linear-gradient(135deg,#e23535,#8d1414)';
+  return 'linear-gradient(135deg,#2f6df6,#173a8f)';
+}
+/* group banner gradient — gold-forward, host-tinted */
+function groupGrad(g){
+  const map={
+   A:'#16a34a,#0c5c2c', B:'#e23535,#8d1414', C:'#2f6df6,#173a8f',
+   D:'#2f6df6,#173a8f', E:'#b8902c,#6e5417', F:'#1f7a6b,#0e3a33',
+   G:'#7a4ddb,#3d2470', H:'#c2410c,#6e2207', I:'#2f6df6,#173a8f',
+   J:'#0f766e,#073f3a', K:'#a21caf,#5b0f63', L:'#1d4ed8,#0f2a72'};
+  return 'linear-gradient(135deg,'+(map[g]||'#b8902c,#6e5417')+')';
+}
+const STAGE_RANK={'Group Stage':0,'Round of 32':1,'Round of 16':2,'Quarter Final':3,'Semi Final':4,'Third Place':5,'Final':6};
+function flagFor(name){const m=MATCHES.find(x=>x.home===name||x.away===name);
+  return m?(m.home===name?m.hf:m.af):'🏳️';}
+
+/* ---- LOADER ---- */
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('done'),900);});
+
+/* ---- ATMOSPHERE sparks ---- */
+(function(){const a=document.getElementById('atmo');let h='';
+  for(let i=0;i<14;i++){const l=Math.random()*100,d=6+Math.random()*8,delay=Math.random()*8,
+    s=3+Math.random()*4,o=.2+Math.random()*.4;
+    h+=`<span class="spark" style="left:${l}%;bottom:-10px;width:${s}px;height:${s}px;
+      animation-duration:${d}s;animation-delay:-${delay}s;opacity:${o};
+      background:${['#e7c14c','#2f6df6','#e23535','#16a34a'][i%4]}"></span>`;}
+  a.innerHTML=h;})();
+
+/* ---- COUNTDOWN ---- */
+const FINAL=new Date('2026-07-19T15:00:00-04:00');
+function to24(t){const[hm,ap]=t.split(' ');let[h,mm]=hm.split(':').map(Number);
+  if(ap==='PM'&&h!==12)h+=12;if(ap==='AM'&&h===12)h=0;
+  return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');}
+function nextMatch(){const now=Date.now();
+  return MATCHES.find(m=>new Date(m.date+'T'+to24(m.et)+':00-04:00').getTime()>now && m.stage==='Group Stage');}
+function tickCountdown(){const el=document.getElementById('count');const diff=FINAL.getTime()-Date.now();
+  let html='<div class="cd-label">Counting down to the Final · MetLife Stadium</div>';
+  if(diff>0){const d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),
+    m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+    [[d,'Days'],[h,'Hrs'],[m,'Min'],[s,'Sec']].forEach(c=>
+      html+=`<div class="cd"><b>${String(c[0]).padStart(2,'0')}</b><small>${c[1]}</small></div>`);
+  }else html+='<div class="cd" style="flex-basis:100%"><b style="font-size:28px">🏆 CHAMPIONS</b></div>';
+  el.innerHTML=html;
+  const nm=nextMatch();const ln=document.getElementById('livenote'),lt=document.getElementById('livetxt');
+  if(nm){ln.style.display='flex';lt.innerHTML=`Next up · Match ${nm.no}: ${nm.hf} ${nm.home} vs ${nm.away} ${nm.af} — ${nm.nicedate}, ${nm.ist} IST`;}}
+setInterval(tickCountdown,1000);tickCountdown();
+
+/* ---- FILTERS ---- */
+const stages=[...new Set(MATCHES.map(m=>m.stage))].sort((a,b)=>STAGE_RANK[a]-STAGE_RANK[b]);
+const groupsArr=[...new Set(MATCHES.filter(m=>m.group).map(m=>m.group))].sort();
+const venues=[...new Set(MATCHES.map(m=>m.stadium))].sort();
+const dates=[...new Set(MATCHES.map(m=>m.date))].sort();
+function fill(id,arr,label,fmt){const s=document.getElementById(id);
+  s.innerHTML=`<option value="">${label}</option>`+arr.map(v=>`<option value="${v}">${fmt?fmt(v):v}</option>`).join('');}
+fill('fStage',stages,'All Stages');
+fill('fGroup',groupsArr,'All Groups',g=>'Group '+g);
+fill('fVenue',venues,'All Venues');
+fill('fDate',dates,'All Dates',d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}));
+fill('tGroup',groupsArr,'All Groups',g=>'Group '+g);
+
+/* ---- SCHEDULE ---- */
+const state={q:'',stage:'',group:'',venue:'',date:''};
+function parseScore(r){const m=r.match(/(\d+)-(\d+)/);return m?m[1]+' – '+m[2]:r;}
+function matchCard(m){
+  const ko=m.stage!=='Group Stage';
+  const tag=ko?`<span class="mc-tag tag-ko">${m.stage}</span>`:`<span class="mc-tag tag-grp">Group ${m.group}</span>`;
+  const fin=m.result?`<div class="mc-fin">FULL TIME</div>`:'';
+  const mid=m.result?`<span class="mc-score">${parseScore(m.result)}</span>`:`<span class="mc-vs">VS</span>`;
+  return `<div class="mcard" tabindex="0" data-no="${m.no}">${fin}
+    <div class="mc-top"><span class="mc-no">MATCH <b>#${m.no}</b></span>${tag}</div>
+    <div class="mc-teams">
+      <div class="mc-side"><span class="mc-fl">${m.hf}</span><span class="mc-nm">${m.home}</span></div>
+      ${mid}
+      <div class="mc-side away"><span class="mc-fl">${m.af}</span><span class="mc-nm">${m.away}</span></div>
+    </div>
+    <div class="mc-meta">
+      <span><span class="ic">🕑</span>${m.ist} IST</span>
+      <span><span class="ic">📍</span>${m.city.split(' (')[0]}</span>
+      <span><span class="ic">🏟️</span>${m.stadium}</span>
+    </div></div>`;}
+function applyFilters(){const q=state.q.toLowerCase();
+  return MATCHES.filter(m=>{
+    if(state.stage&&m.stage!==state.stage)return false;
+    if(state.group&&m.group!==state.group)return false;
+    if(state.venue&&m.stadium!==state.venue)return false;
+    if(state.date&&m.date!==state.date)return false;
+    if(q&&!(m.home+' '+m.away+' '+m.city+' '+m.country+' '+m.stadium).toLowerCase().includes(q))return false;
+    return true;});}
+function renderSchedule(){const list=applyFilters();const wrap=document.getElementById('schedlist');
+  document.getElementById('rescount').textContent=list.length+' of '+MATCHES.length+' matches';
+  if(!list.length){wrap.innerHTML='<div class="empty"><b>No matches found</b>Try clearing filters or a different search.</div>';return;}
+  const byDate={};list.forEach(m=>{(byDate[m.date]=byDate[m.date]||[]).push(m);});
+  wrap.innerHTML=Object.keys(byDate).sort().map(d=>{const ms=byDate[d];const dt=new Date(d+'T12:00');
+    return `<div class="daygroup"><div class="dayhead">
+      <span class="dn">${dt.toLocaleDateString('en-US',{weekday:'long'})}</span>
+      <span class="dd">${dt.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</span>
+      <span class="line"></span><span class="dd">${ms.length} ${ms.length>1?'matches':'match'}</span></div>
+      <div class="mgrid">${ms.map(matchCard).join('')}</div></div>`;}).join('');}
+document.getElementById('search').addEventListener('input',e=>{state.q=e.target.value;renderSchedule();});
+['fStage','fGroup','fVenue','fDate'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{
+  state[id.slice(1).toLowerCase()]=e.target.value;renderSchedule();}));
+document.getElementById('clearF').addEventListener('click',()=>{
+  Object.assign(state,{q:'',stage:'',group:'',venue:'',date:''});
+  document.getElementById('search').value='';
+  ['fStage','fGroup','fVenue','fDate'].forEach(id=>document.getElementById(id).value='');renderSchedule();});
+renderSchedule();
+
+/* ---- MODAL (match) ---- */
+const H2H={
+ 'England|Croatia':'Croatia knocked England out in the 2018 semi-final, winning 2-1 after extra time. This group-stage rematch revisits one of the most painful nights in recent English football.',
+ 'Brazil|Morocco':'Morocco stunned Brazil 2-1 in a March 2023 friendly in Tangier — their first ever win over the Seleção. A heavyweight rematch between a five-time champion and the 2022 semi-finalists.',
+ 'Argentina|Austria':'These nations met at the 1978 World Cup, won 2-1 by eventual champions Argentina. A meeting of the holders and Ralf Rangnick\'s well-drilled Austria.',
+ 'Netherlands|Japan':'The Dutch beat Japan in the Round of 16 at the 2010 World Cup. Japan have since become regular knockout contenders and a stern test.',
+ 'Spain|Uruguay':'A clash of the top-ranked side and two-time champions Uruguay — historically tight contests, including a memorable 2010 group meeting won by Spain.',
+};
+function fixturesFor(name){return MATCHES.filter(m=>m.home===name||m.away===name).sort((a,b)=>a.no-b.no);}
+function profCard(name,flag,p){
+  const fx=fixturesFor(name).filter(m=>m.stage==='Group Stage');
+  const sched=fx.map(m=>{const opp=m.home===name?m.away:m.home;const of=m.home===name?m.af:m.hf;
+    return `<div class="row"><span class="lab">${m.nicedate.split(',')[0]}</span><span class="val">${of} ${opp}</span></div>`;}).join('');
+  return `<div class="p"><div class="ph"><span class="fl">${flag}</span><span class="nm">${name}</span></div>
+    <div class="row"><span class="lab">FIFA Rank</span><span class="val">#${p.rank||'—'}</span></div>
+    <div class="row"><span class="lab">Coach</span><span class="val">${p.coach||'TBD'}</span></div>
+    <div class="row"><span class="lab">Captain</span><span class="val">${p.captain||'TBD'}</span></div>
+    ${sched}</div>`;}
+function matchNote(m){
+  if(m.no===1)return 'The opening match of the tournament at the iconic Estadio Azteca — the only stadium to host three World Cup openers (1970, 1986, 2026).';
+  if(m.no===104)return 'The Final. MetLife Stadium stages the championship, with a live halftime show for the first time in World Cup history.';
+  if(m.no===103)return 'The bronze-medal match between the two semi-final losers in Miami.';
+  if(m.stage==='Semi Final')return 'A semi-final — 90 minutes from the New Jersey final.';
+  if(m.stage==='Quarter Final')return 'Quarter-final stage. Eight remain; four advance to the semis.';
+  if(m.stage==='Round of 16')return 'Round of 16 — single-elimination knockout football.';
+  if(m.stage==='Round of 32')return 'The brand-new Round of 32, used for the first time at a World Cup with the expanded 48-team format.';
+  if(m.result)return 'Result confirmed: '+m.result+'.';
+  return `A Group ${m.group} fixture in the expanded group stage. Top two plus the best eight third-placed teams reach the Round of 32.`;}
+function openModal(no){const m=MATCHES.find(x=>x.no===no);if(!m)return;
+  const ko=m.stage!=='Group Stage';const hp=TEAMS[m.home]||{},ap=TEAMS[m.away]||{};
+  const mid=m.result?`<div class="sc">${parseScore(m.result)}</div><div class="tm">Full Time</div>`
+    :`<div class="vs">VS</div><div class="tm">${m.ist} IST</div>`;
+  const h2hKey=Object.keys(H2H).find(k=>{const[a,b]=k.split('|');
+    return(a===m.home&&b===m.away)||(a===m.away&&b===m.home);});
+  const stageName=ko?m.stage:('Group '+m.group);
+  const bg=ko?'linear-gradient(135deg,#b8902c,#6e5417)':groupGrad(m.group);
+  let profiles=ko
+    ?`<div class="note"><b>Knockout fixture.</b> Teams are confirmed once group results and qualification paths are finalised. Win-or-go-home — level after 90 minutes means extra time, then penalties.</div>`
+    :`<div class="m-sec"><h4>Team Profiles</h4><div class="prof">${profCard(m.home,m.hf,hp)}${profCard(m.away,m.af,ap)}</div></div>`;
+  const h2h=h2hKey?`<div class="m-sec" style="margin-top:16px"><h4>Head-to-Head</h4>
+    <div class="note" style="color:var(--mut)">${H2H[h2hKey]}</div></div>`:'';
+  document.getElementById('modalcard').innerHTML=`
+    <div class="m-hero" style="background:${bg}">
+      <div class="mh-lights"><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="m-close" id="mclose" aria-label="Close">×</button>
+      <span class="m-pill">Match <b>#${m.no}</b> · ${stageName}</span>
+      <div class="m-match">
+        <div class="m-tm"><span class="fl">${m.hf}</span><div class="nm">${m.home}</div>
+          ${!ko?`<div class="rk">FIFA #${hp.rank||'—'}</div>`:''}</div>
+        <div class="m-mid">${mid}</div>
+        <div class="m-tm"><span class="fl">${m.af}</span><div class="nm">${m.away}</div>
+          ${!ko?`<div class="rk">FIFA #${ap.rank||'—'}</div>`:''}</div>
+      </div>
+    </div>
+    <div class="m-body">
+      <div class="m-grid">
+        <div class="m-cell"><div class="k">Date</div><div class="v">${m.nicedate}</div></div>
+        <div class="m-cell"><div class="k">Day</div><div class="v">${m.day}</div></div>
+        <div class="m-cell"><div class="k">Kick-off (IST)</div><div class="v">${m.ist} <small>IST</small></div></div>
+        <div class="m-cell"><div class="k">Local (ET)</div><div class="v">${m.et} <small>ET</small></div></div>
+        <div class="m-cell full"><div class="k">Stadium</div><div class="v">${m.stadium} <small>· cap. ${m.capacity.toLocaleString()}</small></div></div>
+        <div class="m-cell"><div class="k">City</div><div class="v">${m.city}</div></div>
+        <div class="m-cell"><div class="k">Host Country</div><div class="v">${m.country}</div></div>
+        <div class="m-cell"><div class="k">Stage</div><div class="v">${ko?m.stage:'Group Stage'}</div></div>
+        <div class="m-cell"><div class="k">${ko?'Bracket':'Group'}</div><div class="v">${ko?m.stage:('Group '+m.group)}</div></div>
+      </div>
+      ${profiles}${h2h}
+      <div class="m-sec" style="margin-top:16px"><h4>Match Notes</h4>
+        <div class="note"><b>Match #${m.no} of 104.</b> ${matchNote(m)}</div></div>
+    </div>`;
+  showModal();}
+/* ---- MODAL (team) ---- */
+function openTeamModal(name){const t=TEAMS[name];if(!t)return;const flag=flagFor(name);const fx=fixturesFor(name);
+  const rows=fx.map(m=>{const opp=m.home===name?m.away:m.home;const of=m.home===name?m.af:m.hf;
+    return `<div class="m-cell full" style="display:flex;justify-content:space-between;align-items:center">
+      <div><div class="k">Match #${m.no} · ${m.stage==='Group Stage'?'Group '+m.group:m.stage}</div>
+      <div class="v">${of} vs ${opp}</div></div>
+      <div style="text-align:right"><div class="k">${m.nicedate.split(',')[0]}</div>
+      <div class="v" style="font-size:13px">${m.ist} IST</div></div></div>`;}).join('');
+  document.getElementById('modalcard').innerHTML=`
+    <div class="m-hero" style="background:${groupGrad(t.group)}">
+      <div class="mh-lights"><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="m-close" id="mclose">×</button>
+      <span class="m-pill">Group <b>${t.group}</b> · FIFA #${t.rank||'—'}</span>
+      <div style="display:flex;align-items:center;gap:16px;position:relative;z-index:3">
+        <span style="font-size:64px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))">${flag}</span>
+        <div><div style="font-family:'Anton';font-size:32px;text-transform:uppercase;line-height:.9">${name}</div>
+        <div style="font-family:'Space Mono';font-size:12px;color:rgba(255,255,255,.85);margin-top:6px">${fx.filter(m=>m.stage==='Group Stage').length} group fixtures</div></div>
+      </div>
+    </div>
+    <div class="m-body">
+      <div class="m-grid">
+        <div class="m-cell"><div class="k">Head Coach</div><div class="v">${t.coach}</div></div>
+        <div class="m-cell"><div class="k">Captain</div><div class="v">${t.captain}</div></div>
+        <div class="m-cell"><div class="k">FIFA Ranking</div><div class="v">#${t.rank||'—'}</div></div>
+        <div class="m-cell"><div class="k">Group</div><div class="v">Group ${t.group}</div></div>
+      </div>
+      <div class="m-sec"><h4>Tournament Schedule</h4><div class="m-grid" style="grid-template-columns:1fr">${rows}</div></div>
+      <div class="note" style="margin-top:14px"><b>Overview.</b> ${name} compete in Group ${t.group} of the 48-team field. The top two from each group, plus the eight best third-placed sides, advance to the new Round of 32.</div>
+    </div>`;
+  showModal();}
+function showModal(){document.getElementById('modal').classList.add('show');document.body.style.overflow='hidden';
+  document.getElementById('mclose').onclick=closeModal;}
+function closeModal(){document.getElementById('modal').classList.remove('show');document.body.style.overflow='';}
+document.getElementById('modalbg').addEventListener('click',closeModal);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.mcard');if(c){openModal(+c.dataset.no);return;}
+  const n=e.target.closest('[data-team]');if(n){openTeamModal(n.dataset.team);return;}
+  const b=e.target.closest('.bmatch');if(b&&b.dataset.no){openModal(+b.dataset.no);}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&document.activeElement.classList.contains('mcard')){
+  e.preventDefault();openModal(+document.activeElement.dataset.no);}});
+
+/* ---- NATIONS ---- */
+(function(){const grid=document.getElementById('nationsgrid');
+  const list=Object.values(TEAMS).sort((a,b)=>a.group.localeCompare(b.group)||a.rank-b.rank);
+  grid.innerHTML=list.map(t=>`<div class="ncard" data-team="${t.name}">
+    <div class="nban"><div style="position:absolute;inset:0;background:${groupGrad(t.group)}"></div>
+      <span class="ngrp">GROUP ${t.group}</span><span class="nfl">${flagFor(t.name)}</span></div>
+    <div class="nbody"><div class="nnm">${t.name}</div><div class="nrk">FIFA #${t.rank||'—'}</div></div>
+  </div>`).join('');})();
+
+/* ---- TEAMS ---- */
+function renderTeams(fg){const grid=document.getElementById('teamgrid');
+  let list=Object.values(TEAMS);if(fg)list=list.filter(t=>t.group===fg);
+  list.sort((a,b)=>a.group.localeCompare(b.group)||a.rank-b.rank);
+  grid.innerHTML=list.map(t=>`<div class="tcard" data-team="${t.name}">
+    <div class="tband"><div style="position:absolute;inset:0;background:${groupGrad(t.group)}"></div>
+      <span class="grp">GROUP ${t.group}</span><span class="tfl">${flagFor(t.name)}</span>
+      <div class="tnm">${t.name}</div><div class="trk">FIFA Ranking · #${t.rank||'—'}</div></div>
+    <div class="tinfo">
+      <div class="row"><span class="lab">Coach</span><span class="val">${t.coach}</span></div>
+      <div class="row"><span class="lab">Captain</span><span class="val">${t.captain}</span></div>
+      <div class="row"><span class="lab">Group Games</span><span class="val">${fixturesFor(t.name).filter(m=>m.stage==='Group Stage').length}</span></div>
+    </div></div>`).join('');}
+document.getElementById('tGroup').addEventListener('change',e=>renderTeams(e.target.value));
+renderTeams('');
+
+/* ---- STADIUMS ---- */
+document.getElementById('stadgrid').innerHTML=STADIUMS.map(s=>{
+  const flag=s.country==='Mexico'?'🇲🇽':s.country==='Canada'?'🇨🇦':'🇺🇸';
+  return `<div class="scard">
+    <div class="spho"><div class="bowl" style="background:${hostAccent(s.country)}"></div>
+      <div class="lights"><i></i><i></i><i></i><i></i></div>
+      <div class="pitch"></div>
+      <span class="cap">${flag} ${s.country}</span></div>
+    <div class="sbody"><div class="nm">${s.name}</div><div class="loc">📍 ${s.city}</div>
+      <div class="stats"><div class="stat"><b>${(s.capacity/1000).toFixed(0)}K</b><small>Capacity</small></div>
+      <div class="stat"><b>${s.hosted}</b><small>Matches</small></div></div></div>
+  </div>`;}).join('');
+
+/* ---- BRACKET ---- */
+(function(){const cols=[['Round of 32','Round of 32'],['Round of 16','Round of 16'],
+  ['Quarter Final','Quarter-Finals'],['Semi Final','Semi-Finals'],['Final','Final']];
+  const TROPHY=`<svg viewBox=\"0 0 160 260\" xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\"><defs><linearGradient id=\"tg-body\" x1=\"0.15\" y1=\"0\" x2=\"0.85\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff6d8\"/><stop offset=\"0.18\" stop-color=\"#f3d878\"/><stop offset=\"0.42\" stop-color=\"#d8ad3e\"/><stop offset=\"0.62\" stop-color=\"#a87c1f\"/><stop offset=\"0.8\" stop-color=\"#caa23e\"/><stop offset=\"1\" stop-color=\"#7c5712\"/></linearGradient><linearGradient id=\"tg-bodyR\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#fffbe9\" stop-opacity=\"0.9\"/><stop offset=\"0.25\" stop-color=\"#f0d273\" stop-opacity=\"0\"/><stop offset=\"0.75\" stop-color=\"#7c5712\" stop-opacity=\"0\"/><stop offset=\"1\" stop-color=\"#5e3f0c\" stop-opacity=\"0.55\"/></linearGradient><linearGradient id=\"tg-stem\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8a651a\"/><stop offset=\"0.5\" stop-color=\"#f3d878\"/><stop offset=\"1\" stop-color=\"#6e4d12\"/></linearGradient><linearGradient id=\"tg-base\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f3d878\"/><stop offset=\"0.5\" stop-color=\"#c39a2f\"/><stop offset=\"1\" stop-color=\"#6e4d12\"/></linearGradient><radialGradient id=\"tg-glow\" cx=\"0.5\" cy=\"0.42\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fff4cf\" stop-opacity=\"0.55\"/><stop offset=\"1\" stop-color=\"#fff4cf\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"tg-plate\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d8ad3e\"/><stop offset=\"1\" stop-color=\"#5e3f0c\"/></linearGradient></defs><!-- ambient glow behind cup --><ellipse cx=\"80\" cy=\"92\" rx=\"60\" ry=\"78\" fill=\"url(#tg-glow)\"/><!-- soft cast shadow under base --><ellipse cx=\"80\" cy=\"246\" rx=\"46\" ry=\"7\" fill=\"#000\" opacity=\"0.35\"/><!-- BODY: twisting figures supporting the globe (stylised, original) --><path d=\"M80 20  C54 36 41 66 47 104  C51 134 64 150 73 172  C76 179 78 186 80 196  C82 186 84 179 87 172  C96 150 109 134 113 104  C119 66 106 36 80 20 Z\"  fill=\"url(#tg-body)\" stroke=\"#8a651a\" stroke-width=\"1.4\"/><!-- right-side shading overlay --><path d=\"M80 20  C54 36 41 66 47 104  C51 134 64 150 73 172  C76 179 78 186 80 196  C82 186 84 179 87 172  C96 150 109 134 113 104  C119 66 106 36 80 20 Z\"  fill=\"url(#tg-bodyR)\"/><!-- inner contour line of the two figures --><path d=\"M80 34 C62 46 54 72 59 102 C63 126 71 140 80 158         C89 140 97 126 101 102 C106 72 98 46 80 34 Z\"  fill=\"none\" stroke=\"#fff6d8\" stroke-width=\"1\" opacity=\"0.4\"/><!-- centre split suggesting two cradling figures --><path d=\"M80 40 C77 70 77 120 80 156\" stroke=\"#7c5712\" stroke-width=\"1.2\" opacity=\"0.5\" fill=\"none\"/><!-- GLOBE band near top --><ellipse cx=\"80\" cy=\"70\" rx=\"27\" ry=\"16\" fill=\"none\" stroke=\"#fff6d8\" stroke-width=\"1.6\" opacity=\"0.85\"/><ellipse cx=\"80\" cy=\"70\" rx=\"11\" ry=\"16\" fill=\"none\" stroke=\"#fff6d8\" stroke-width=\"1.2\" opacity=\"0.6\"/><line x1=\"53\" y1=\"70\" x2=\"107\" y2=\"70\" stroke=\"#fff6d8\" stroke-width=\"1.1\" opacity=\"0.55\"/><!-- specular highlight streak --><path d=\"M66 40 C58 60 57 92 64 120 C66 128 69 134 72 140\"  stroke=\"#fffdf3\" stroke-width=\"3\" fill=\"none\" opacity=\"0.6\" stroke-linecap=\"round\"/><path d=\"M93 50 C99 70 99 96 94 118\" stroke=\"#fffdf3\" stroke-width=\"1.6\" fill=\"none\" opacity=\"0.35\" stroke-linecap=\"round\"/><!-- STEM / collar --><path d=\"M72 196 C72 200 70 204 70 208 L90 208 C90 204 88 200 88 196 Z\" fill=\"url(#tg-stem)\" stroke=\"#6e4d12\" stroke-width=\"0.8\"/><rect x=\"73\" y=\"208\" width=\"14\" height=\"10\" rx=\"2\" fill=\"url(#tg-stem)\" stroke=\"#6e4d12\" stroke-width=\"0.8\"/><!-- BASE: two-tier plinth --><path d=\"M56 218 L104 218 L110 232 L50 232 Z\" fill=\"url(#tg-base)\" stroke=\"#6e4d12\" stroke-width=\"1\"/><rect x=\"46\" y=\"232\" width=\"68\" height=\"11\" rx=\"3\" fill=\"url(#tg-plate)\" stroke=\"#6e4d12\" stroke-width=\"1\"/><!-- base highlight --><rect x=\"49\" y=\"234\" width=\"62\" height=\"2.4\" rx=\"1.2\" fill=\"#fff6d8\" opacity=\"0.45\"/></svg>`;
+  document.getElementById('bracketcols').innerHTML=cols.map(([stage,label])=>{
+    const ms=MATCHES.filter(m=>m.stage===stage).sort((a,b)=>a.no-b.no);const isF=stage==='Final';
+    const cards=ms.map(m=>`<div class="bmatch ${isF?'fin':''}" data-no="${m.no}">
+      <div class="bno">MATCH #${m.no}</div>
+      <div class="bt"><span class="bteam">${m.home}</span><span>${m.ist}</span></div>
+      <div class="bt"><span class="bteam">${m.away}</span><span>IST</span></div></div>`).join('');
+    const tp=isF?`<div class="bmatch" data-no="103" style="margin-top:8px">
+      <div class="bno" style="color:#8fb4ff">3RD PLACE · #103</div>
+      <div class="bt"><span>Loser SF1</span><span>Miami</span></div>
+      <div class="bt"><span>Loser SF2</span><span>Jul 18</span></div></div>`:'';
+    const tr=isF?`<div class="trophy-final">${TROPHY}</div>`:'';
+    return `<div class="bcol ${isF?'final':''}"><div class="bcol-h">${label}</div>${cards}${tp}${tr}</div>`;
+  }).join('');})();
+
+/* ---- NAV / SCROLL ---- */
+const nav=document.getElementById('nav');
+const burger=document.getElementById('burger'),navlinks=document.getElementById('navlinks');
+burger.addEventListener('click',()=>navlinks.classList.toggle('open'));
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
+const totop=document.getElementById('totop');
+totop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const secs=[...document.querySelectorAll('section[id]')];
+window.addEventListener('scroll',()=>{const y=window.scrollY;
+  nav.classList.toggle('shrink',y>20);totop.classList.toggle('show',y>500);
+  let cur='';secs.forEach(s=>{if(y>=s.offsetTop-120)cur=s.id;});
+  document.querySelectorAll('.nl').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+</script>
+</body>
+</html>
